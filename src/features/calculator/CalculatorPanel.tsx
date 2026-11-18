@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { NumberStepper } from '../../components/common/NumberStepper.tsx'
 import { useIsomerCount } from '../../hooks/useIsomerCount.ts'
 import { MAX_COUNT_CARBONS } from '../../logic/functionalGroups.ts'
+import { EnumeratorPanel } from '../enumerator/EnumeratorPanel.tsx'
 import { GroupPicker } from './GroupPicker.tsx'
 import { ResultCard } from './ResultCard.tsx'
 
@@ -37,6 +38,8 @@ export function CalculatorPanel() {
         Counts structural isomers of open-chain compounds with exactly one such group and no other
         multiple bonds or rings. Stereoisomers (cis/trans, enantiomers) are not counted separately.
       </Typography.Paragraph>
+
+      <EnumeratorPanel group={result.group} carbons={carbons} />
     </section>
   )
 }

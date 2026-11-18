@@ -1,11 +1,11 @@
 import { Empty, Table, type TableColumnsType } from 'antd'
 import { Formula } from '../../components/common/Formula.tsx'
-import type { AlcoholIsomer } from '../../hooks/useAlcoholIsomers.ts'
+import type { ListedIsomer } from '../../hooks/useIsomerList.ts'
 import { formatCount } from '../../utils/formatCount.ts'
 
 const PAGE_SIZE = 100
 
-const COLUMNS: TableColumnsType<AlcoholIsomer> = [
+const COLUMNS: TableColumnsType<ListedIsomer> = [
   {
     key: 'number',
     title: '#',
@@ -16,20 +16,20 @@ const COLUMNS: TableColumnsType<AlcoholIsomer> = [
   },
   {
     key: 'formula',
-    title: 'Formula (R–OH)',
+    title: 'Condensed formula',
     dataIndex: 'formula',
     render: (formula: string) => <Formula value={formula} />,
   },
 ]
 
 interface IsomerListProps {
-  isomers: readonly AlcoholIsomer[]
+  isomers: readonly ListedIsomer[]
 }
 
 /** Paged, numbered table of formulas. Give it a new `key` to go back to page 1. */
 export function IsomerList({ isomers }: IsomerListProps) {
   return (
-    <Table<AlcoholIsomer>
+    <Table<ListedIsomer>
       size="small"
       bordered
       sticky

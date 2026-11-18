@@ -16,9 +16,6 @@ export interface AlkylGroup {
   reversed: string
 }
 
-/** Largest carbon count the UI offers. */
-export const MAX_ENUM_CARBONS = 15
-
 // ---- Formula builders for the attachment carbon --------------------------
 
 /** Root is CH2 with one branch: R-CH2 */
@@ -139,9 +136,4 @@ export function getAlkylGroups(carbons: number): readonly AlkylGroup[] {
     cache[n] = [...groupsOfSize(cache, n)]
   }
   return cache[carbons]
-}
-
-/** Alcohol formula of a group: R-OH */
-export function toAlcohol(group: AlkylGroup): string {
-  return `${group.forward}-OH`
 }

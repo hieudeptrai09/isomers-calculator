@@ -15,9 +15,24 @@ import {
   unorderedTriples,
   type CountBySize,
 } from './alkylCounts.ts'
+import {
+  alkanes,
+  alkenes,
+  alkynes,
+  anhydrides,
+  bridge,
+  hydrogenOrAlkylBridge,
+  terminal,
+  tertiaryAmides,
+  tertiaryAmines,
+  type IsomerLister,
+} from './isomerFormulas.ts'
 
 /** Largest carbon count the calculator offers. */
 export const MAX_COUNT_CARBONS = 50
+
+/** Largest carbon count for which every isomer can be listed (downloaded). */
+export const MAX_LIST_CARBONS = 13
 
 export type GroupCategory = 'Hydrocarbons' | 'Oxygen' | 'Nitrogen' | 'Halogen & sulfur'
 
@@ -48,6 +63,8 @@ export interface FunctionalGroup {
   /** For a combined class: the ids of the classes it adds up */
   parts?: readonly string[]
   count: (carbons: number) => bigint
+  /** Every isomer as a condensed formula, in the same order the count adds them up */
+  list: IsomerLister
 }
 
 const pairsOfAlkyl = (total: number) => unorderedPairs(alkyl, total, 1)
@@ -59,6 +76,11 @@ const hydrogenOrAlkylThenAlkyl = (total: number) => orderedPairs(alkyl, alkyl, t
 const alkeneHalf: CountBySize = (carbons) => unorderedPairs(alkyl, carbons - 1, 0)
 /** Acyl group R–CO– with `carbons` carbons including the C=O carbon. */
 const acyl: CountBySize = (carbons) => alkyl(carbons - 1)
+
+const primaryAmines = terminal('NH2')
+const secondaryAmines = bridge('NH')
+const primaryAmides = terminal('CONH2', 1)
+const secondaryAmides = hydrogenOrAlkylBridge('CONH')
 
 const formula = (
   perCarbon: number,
@@ -76,6 +98,7 @@ const GROUPS: readonly FunctionalGroup[] = [
     formula: formula(2, 2),
     minCarbons: 1,
     count: alkaneCount,
+    list: alkanes,
   },
   {
     id: 'alkene',
@@ -86,6 +109,7 @@ const GROUPS: readonly FunctionalGroup[] = [
     minCarbons: 2,
     note: 'One C=C double bond. cis/trans forms are counted as one isomer.',
     count: (n) => unorderedPairs(alkeneHalf, n, 1),
+    list: alkenes,
   },
   {
     id: 'alkyne',
@@ -96,6 +120,7 @@ const GROUPS: readonly FunctionalGroup[] = [
     minCarbons: 2,
     note: 'One C≡C triple bond.',
     count: (n) => unorderedPairs(alkyl, n - 2, 0),
+    list: alkynes,
   },
 
   // ---- Oxygen ----
@@ -107,6 +132,7 @@ const GROUPS: readonly FunctionalGroup[] = [
     formula: formula(2, 2, ['O', 1]),
     minCarbons: 1,
     count: alkyl,
+    list: terminal('OH'),
   },
   {
     id: 'ether',
@@ -116,6 +142,7 @@ const GROUPS: readonly FunctionalGroup[] = [
     formula: formula(2, 2, ['O', 1]),
     minCarbons: 2,
     count: pairsOfAlkyl,
+    list: bridge('O'),
   },
   {
     id: 'aldehyde',
@@ -125,6 +152,7 @@ const GROUPS: readonly FunctionalGroup[] = [
     formula: formula(2, 0, ['O', 1]),
     minCarbons: 1,
     count: (n) => alkyl(n - 1),
+    list: terminal('CHO', 1),
   },
   {
     id: 'ketone',
@@ -134,6 +162,7 @@ const GROUPS: readonly FunctionalGroup[] = [
     formula: formula(2, 0, ['O', 1]),
     minCarbons: 3,
     count: (n) => pairsOfAlkyl(n - 1),
+    list: bridge('CO', 1),
   },
   {
     id: 'carboxylic-acid',
@@ -143,6 +172,7 @@ const GROUPS: readonly FunctionalGroup[] = [
     formula: formula(2, 0, ['O', 2]),
     minCarbons: 1,
     count: (n) => alkyl(n - 1),
+    list: terminal('COOH', 1),
   },
   {
     id: 'ester',
@@ -153,6 +183,7 @@ const GROUPS: readonly FunctionalGroup[] = [
     minCarbons: 2,
     note: 'R may be H (formates); R′ is an alkyl group.',
     count: (n) => hydrogenOrAlkylThenAlkyl(n - 1),
+    list: hydrogenOrAlkylBridge('COO'),
   },
   {
     id: 'anhydride',
@@ -162,6 +193,7 @@ const GROUPS: readonly FunctionalGroup[] = [
     formula: formula(2, -2, ['O', 3]),
     minCarbons: 2,
     count: (n) => unorderedPairs(acyl, n, 1),
+    list: anhydrides,
   },
 
   // ---- Nitrogen ----
@@ -174,6 +206,7 @@ const GROUPS: readonly FunctionalGroup[] = [
     minCarbons: 1,
     parts: ['amine-primary', 'amine-secondary', 'amine-tertiary'],
     count: (n) => alkyl(n) + pairsOfAlkyl(n) + triplesOfAlkyl(n),
+    list: (n) => [...primaryAmines(n), ...secondaryAmines(n), ...tertiaryAmines(n)],
   },
   {
     id: 'amine-primary',
@@ -183,6 +216,7 @@ const GROUPS: readonly FunctionalGroup[] = [
     formula: formula(2, 3, ['N', 1]),
     minCarbons: 1,
     count: alkyl,
+    list: primaryAmines,
   },
   {
     id: 'amine-secondary',
@@ -192,6 +226,7 @@ const GROUPS: readonly FunctionalGroup[] = [
     formula: formula(2, 3, ['N', 1]),
     minCarbons: 2,
     count: pairsOfAlkyl,
+    list: secondaryAmines,
   },
   {
     id: 'amine-tertiary',
@@ -201,6 +236,7 @@ const GROUPS: readonly FunctionalGroup[] = [
     formula: formula(2, 3, ['N', 1]),
     minCarbons: 3,
     count: triplesOfAlkyl,
+    list: tertiaryAmines,
   },
   {
     id: 'amide',
@@ -212,6 +248,7 @@ const GROUPS: readonly FunctionalGroup[] = [
     parts: ['amide-primary', 'amide-secondary', 'amide-tertiary'],
     count: (n) =>
       alkyl(n - 1) + hydrogenOrAlkylThenAlkyl(n - 1) + orderedPairs(alkyl, pairsOfAlkyl, n - 1, 0, 2),
+    list: (n) => [...primaryAmides(n), ...secondaryAmides(n), ...tertiaryAmides(n)],
   },
   {
     id: 'amide-primary',
@@ -221,6 +258,7 @@ const GROUPS: readonly FunctionalGroup[] = [
     formula: formula(2, 1, ['N', 1], ['O', 1]),
     minCarbons: 1,
     count: (n) => alkyl(n - 1),
+    list: primaryAmides,
   },
   {
     id: 'amide-secondary',
@@ -231,6 +269,7 @@ const GROUPS: readonly FunctionalGroup[] = [
     minCarbons: 2,
     note: 'R may be H (formamides).',
     count: (n) => hydrogenOrAlkylThenAlkyl(n - 1),
+    list: secondaryAmides,
   },
   {
     id: 'amide-tertiary',
@@ -241,6 +280,7 @@ const GROUPS: readonly FunctionalGroup[] = [
     minCarbons: 3,
     note: 'R may be H (formamides).',
     count: (n) => orderedPairs(alkyl, pairsOfAlkyl, n - 1, 0, 2),
+    list: tertiaryAmides,
   },
   {
     id: 'nitrile',
@@ -250,6 +290,7 @@ const GROUPS: readonly FunctionalGroup[] = [
     formula: formula(2, -1, ['N', 1]),
     minCarbons: 1,
     count: (n) => alkyl(n - 1),
+    list: terminal('CN', 1),
   },
 
   // ---- Halogen & sulfur ----
@@ -262,6 +303,7 @@ const GROUPS: readonly FunctionalGroup[] = [
     minCarbons: 1,
     note: 'One halogen atom X (F, Cl, Br or I).',
     count: alkyl,
+    list: terminal('X'),
   },
   {
     id: 'thiol',
@@ -271,6 +313,7 @@ const GROUPS: readonly FunctionalGroup[] = [
     formula: formula(2, 2, ['S', 1]),
     minCarbons: 1,
     count: alkyl,
+    list: terminal('SH'),
   },
   {
     id: 'sulfide',
@@ -280,6 +323,7 @@ const GROUPS: readonly FunctionalGroup[] = [
     formula: formula(2, 2, ['S', 1]),
     minCarbons: 2,
     count: pairsOfAlkyl,
+    list: bridge('S'),
   },
 ]
 
@@ -298,4 +342,14 @@ export function groupsInCategory(category: GroupCategory): readonly FunctionalGr
 /** Isomer count for `group` with `carbons` carbons; 0 below the group's minimum. */
 export function countIsomers(group: FunctionalGroup, carbons: number): bigint {
   return carbons < group.minCarbons ? 0n : group.count(carbons)
+}
+
+/** True when the isomers of `group` with `carbons` carbons can be listed. */
+export function canListIsomers(group: FunctionalGroup, carbons: number): boolean {
+  return carbons >= group.minCarbons && carbons <= MAX_LIST_CARBONS
+}
+
+/** Every isomer of `group` with `carbons` carbons as a condensed formula; empty outside the listable range. */
+export function listIsomers(group: FunctionalGroup, carbons: number): string[] {
+  return canListIsomers(group, carbons) ? group.list(carbons) : []
 }

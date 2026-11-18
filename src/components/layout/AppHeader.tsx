@@ -13,7 +13,7 @@ export function AppHeader() {
         </Typography.Title>
         <Typography.Paragraph type="secondary" className="mb-0">
           Count the structural isomers of a compound class for any number of carbon atoms, and
-          list every alcohol isomer.
+          list and download every isomer.
         </Typography.Paragraph>
       </div>
     </header>

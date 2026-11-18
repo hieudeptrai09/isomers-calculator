@@ -1,11 +1,10 @@
 # Isomer Calculator
 
-A web app for counting structural isomers of organic compounds and listing alcohol isomers, built with React, TypeScript and Vite.
+A web app for counting structural isomers of organic compounds, built with React, TypeScript and Vite.
 
-| Tab | What it does |
-| --- | --- |
-| **Count isomers** | Pick a carbon number (1…50) and a functional group; shows the number of isomers, the molecular formula, and for combined classes (all amines, all amides) the count of each part. Values are exact (BigInt). |
-| **List alcohols** | Lists every alcohol R–OH with n carbons (1…15), with a search filter and pages. The list can be downloaded as `n.txt` (one formula per line). Its size is checked against the count. |
+Pick a carbon number (1…50) and a functional group; the app shows the number of isomers, the molecular formula, and for combined classes (all amines, all amides) the count of each part. Values are exact (BigInt).
+
+For up to 13 carbons, every isomer of the chosen group is listed below the result as condensed formulas such as `HCOO-CH(CH3)2`, with a search filter and pages. The list can be downloaded as `<group>-<n>.txt` (e.g. `ester-4.txt`, one formula per line). The list is built separately from the count, and its size is checked against it.
 
 Functional groups: alkanes, alkenes, alkynes · alcohols, ethers, aldehydes, ketones, carboxylic acids, esters, acid anhydrides · primary/secondary/tertiary amines and amides, nitriles · haloalkanes, thiols, sulfides.
 
@@ -28,28 +27,28 @@ src/
 │   ├── alkylCounts.ts         counting building blocks: alkyl groups, pairs/triples, alkanes
 │   ├── functionalGroups.ts    the list of functional groups and how each is counted
 │   ├── molecularFormula.ts    CnH2n+2O-style and C4H10O-style formulas
-│   ├── alkylEnumeration.ts    builds the alcohol formula strings
-│   └── exportText.ts          content and name of the downloadable "n.txt"
+│   ├── alkylEnumeration.ts    every alkyl group as a formula string
+│   ├── isomerFormulas.ts      every isomer of a class, built like its count
+│   └── exportText.ts          content and name of the downloadable "<group>-<n>.txt"
 ├── hooks/                     Connects the logic to React
 │   ├── useIsomerCount.ts      count + formulas for one group and carbon number
-│   ├── useAlcoholIsomers.ts   enumeration + search filter
-│   └── usePagination.ts
+│   └── useIsomerList.ts       the list for one group and carbon number + search filter
 ├── utils/                     Small browser/format helpers
 │   ├── downloadText.ts
 │   └── formatCount.ts
 ├── components/
-│   ├── common/                Reusable UI: Formula, MolecularFormula, NumberStepper, SearchBox, Pagination
-│   └── layout/                AppHeader, Tabs/TabPanel
+│   ├── common/                Reusable UI: Formula, MolecularFormula, NumberStepper, SearchBox
+│   └── layout/                AppHeader, AppProviders
 ├── features/
-│   ├── calculator/            CalculatorPanel → GroupPicker, ResultCard
+│   ├── calculator/            CalculatorPanel → GroupPicker, ResultCard, EnumeratorPanel
 │   └── enumerator/            EnumeratorPanel → ListSummary, IsomerList
-├── App.tsx                    Header + tabs
+├── App.tsx                    Header + calculator
 └── index.css                  Design tokens and shared styles
 ```
 
 Where to make common changes:
 
 - **Calculation or formula format** → `src/logic/` only
-- **Add or change a functional group** → one entry in `logic/functionalGroups.ts` (the picker and result card update automatically)
-- **Range limits** → `MAX_COUNT_CARBONS` in `functionalGroups.ts`, `MAX_ENUM_CARBONS` in `alkylEnumeration.ts`
+- **Add or change a functional group** → one entry in `logic/functionalGroups.ts`, with its `count` and its `list` (the picker, result card and list update automatically)
+- **Range limits** → `MAX_COUNT_CARBONS` and `MAX_LIST_CARBONS` in `functionalGroups.ts`
 - **Look and feel** → tokens at the top of `index.css`, or the feature's own `.css` file
