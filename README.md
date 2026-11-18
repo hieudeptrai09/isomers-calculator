@@ -1,78 +1,55 @@
-# React + TypeScript + Vite
+# Isomer Calculator
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A web app for counting structural isomers of organic compounds and listing alcohol isomers, built with React, TypeScript and Vite.
 
-Currently, two official plugins are available:
+| Tab | What it does |
+| --- | --- |
+| **Count isomers** | Pick a carbon number (1…50) and a functional group; shows the number of isomers, the molecular formula, and for combined classes (all amines, all amides) the count of each part. Values are exact (BigInt). |
+| **List alcohols** | Lists every alcohol R–OH with n carbons (1…15), with a search filter and pages. The list can be downloaded as `n.txt` (one formula per line). Its size is checked against the count. |
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Functional groups: alkanes, alkenes, alkynes · alcohols, ethers, aldehydes, ketones, carboxylic acids, esters, acid anhydrides · primary/secondary/tertiary amines and amides, nitriles · haloalkanes, thiols, sulfides.
 
-## React Compiler
+Counts are structural isomers of open-chain compounds with exactly one such group and no other multiple bonds or rings. Stereoisomers are not counted separately.
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
-
-Note: This will impact Vite dev & build performances.
-You can also try [the experimental native React Compiler support in plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md#rust-react-compiler) by using `compiler: true` in the plugin options instead of using the Babel plugin.
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```sh
+npm install
+npm run dev      # development server
+npm run build    # type-check + production build
+npm run lint
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+## Project layout
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Logic and UI are kept apart. `logic/` has no React in it, components only display data, and hooks connect the two.
 
 ```
+src/
+├── logic/                     Pure TypeScript, no React
+│   ├── alkylCounts.ts         counting building blocks: alkyl groups, pairs/triples, alkanes
+│   ├── functionalGroups.ts    the list of functional groups and how each is counted
+│   ├── molecularFormula.ts    CnH2n+2O-style and C4H10O-style formulas
+│   ├── alkylEnumeration.ts    builds the alcohol formula strings
+│   └── exportText.ts          content and name of the downloadable "n.txt"
+├── hooks/                     Connects the logic to React
+│   ├── useIsomerCount.ts      count + formulas for one group and carbon number
+│   ├── useAlcoholIsomers.ts   enumeration + search filter
+│   └── usePagination.ts
+├── utils/                     Small browser/format helpers
+│   ├── downloadText.ts
+│   └── formatCount.ts
+├── components/
+│   ├── common/                Reusable UI: Formula, MolecularFormula, NumberStepper, SearchBox, Pagination
+│   └── layout/                AppHeader, Tabs/TabPanel
+├── features/
+│   ├── calculator/            CalculatorPanel → GroupPicker, ResultCard
+│   └── enumerator/            EnumeratorPanel → ListSummary, IsomerList
+├── App.tsx                    Header + tabs
+└── index.css                  Design tokens and shared styles
+```
+
+Where to make common changes:
+
+- **Calculation or formula format** → `src/logic/` only
+- **Add or change a functional group** → one entry in `logic/functionalGroups.ts` (the picker and result card update automatically)
+- **Range limits** → `MAX_COUNT_CARBONS` in `functionalGroups.ts`, `MAX_ENUM_CARBONS` in `alkylEnumeration.ts`
+- **Look and feel** → tokens at the top of `index.css`, or the feature's own `.css` file
