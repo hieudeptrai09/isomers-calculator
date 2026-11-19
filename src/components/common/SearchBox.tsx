@@ -6,15 +6,18 @@ interface SearchBoxProps {
   label: string
   value: string
   placeholder?: string
+  /** Keep the label for screen readers only */
+  hideLabel?: boolean
   onChange: (value: string) => void
 }
 
-export function SearchBox({ label, value, placeholder, onChange }: SearchBoxProps) {
+export function SearchBox({ label, value, placeholder, hideLabel, onChange }: SearchBoxProps) {
   const id = useId()
   return (
-    <Form.Item label={label} htmlFor={id} className="mb-0 min-w-56 flex-1">
+    <Form.Item label={hideLabel ? undefined : label} htmlFor={id} className="mb-0 min-w-56 flex-1">
       <Input
         id={id}
+        aria-label={hideLabel ? label : undefined}
         type="search"
         value={value}
         placeholder={placeholder}

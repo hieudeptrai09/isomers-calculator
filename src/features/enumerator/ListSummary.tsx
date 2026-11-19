@@ -1,5 +1,5 @@
 import { Tag, Typography } from 'antd'
-import { CircleCheck, CircleX } from 'lucide-react'
+import { CircleX } from 'lucide-react'
 import { formatCount } from '../../utils/formatCount.ts'
 
 interface ListSummaryProps {
@@ -9,23 +9,32 @@ interface ListSummaryProps {
   expected: bigint
 }
 
+/**
+ * The result card already shows the count, so this only says how many match the filter,
+ * and warns if the list disagrees with the calculator.
+ */
 export function ListSummary({ total, shown, expected }: ListSummaryProps) {
+  const filtered = shown !== total
   const matches = BigInt(total) === expected
+
+  if (!filtered && matches) return null
 
   return (
     <div className="flex flex-wrap items-center gap-3">
-      <Typography.Text strong>
-        {shown === total
-          ? `${formatCount(total)} isomers`
-          : `${formatCount(shown)} of ${formatCount(total)} isomers match`}
-      </Typography.Text>
-      <Tag
-        color={matches ? 'success' : 'error'}
-        icon={matches ? <CircleCheck className="size-3.5" /> : <CircleX className="size-3.5" />}
-        className="m-0 inline-flex items-center gap-1 rounded-full px-2.5"
-      >
-        {matches ? 'Matches the calculator' : `Calculator expects ${formatCount(expected)}`}
-      </Tag>
+      {filtered && (
+        <Typography.Text strong>
+          {formatCount(shown)} of {formatCount(total)} isomers match
+        </Typography.Text>
+      )}
+      {!matches && (
+        <Tag
+          color="error"
+          icon={<CircleX className="size-3.5" />}
+          className="m-0 inline-flex items-center gap-1 rounded-full px-2.5"
+        >
+          List has {formatCount(total)}, calculator expects {formatCount(expected)}
+        </Tag>
+      )}
     </div>
   )
 }

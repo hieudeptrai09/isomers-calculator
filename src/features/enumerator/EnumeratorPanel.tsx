@@ -1,4 +1,4 @@
-import { Alert, App, Button, Card, Form, Tooltip } from 'antd'
+import { Alert, App, Button, Card, Form, Tooltip, Typography } from 'antd'
 import { Download, Info, Network } from 'lucide-react'
 import { useState } from 'react'
 import { SearchBox } from '../../components/common/SearchBox.tsx'
@@ -18,10 +18,13 @@ import { ListSummary } from './ListSummary.tsx'
 interface EnumeratorPanelProps {
   group: FunctionalGroup
   carbons: number
+  count: bigint
+  /** For a combined class, the count of each class it adds up */
+  breakdown: readonly { group: FunctionalGroup; count: bigint }[]
 }
 
-/** Lists every isomer of the chosen group and carbon number, with a filter and a download. */
-export function EnumeratorPanel({ group, carbons }: EnumeratorPanelProps) {
+/** The isomer count, and the list of every isomer with a filter and downloads. */
+export function EnumeratorPanel({ group, carbons, count, breakdown }: EnumeratorPanelProps) {
   const { message } = App.useApp()
   const [query, setQuery] = useState('')
 
@@ -29,19 +32,8 @@ export function EnumeratorPanel({ group, carbons }: EnumeratorPanelProps) {
   const fileName = isomerListFileName(group, carbons)
   const graphFileName = graphListFileName(group, carbons)
 
-  // Below the group's minimum the result card already explains why there is nothing
+  // Below the group's minimum the header already explains why there is nothing
   if (carbons < group.minCarbons) return null
-
-  if (!available) {
-    return (
-      <Alert
-        type="info"
-        showIcon
-        icon={<Info className="size-4" />}
-        title={`The full list of isomers is available up to ${MAX_LIST_CARBONS} carbon atoms.`}
-      />
-    )
-  }
 
   const handleDownload = () => {
     downloadText(fileName, toIsomerListFile(formulas))
@@ -55,34 +47,69 @@ export function EnumeratorPanel({ group, carbons }: EnumeratorPanelProps) {
   }
 
   return (
-    <section className="flex flex-col gap-5" aria-label="All isomers">
-      <Card>
-        <Form layout="vertical" component={false}>
-          <div className="flex flex-wrap items-end gap-4">
+    <Card classNames={{ body: 'flex flex-col gap-4' }}>
+      {available && (
+        <div className="flex flex-wrap items-center gap-2">
+          <Form layout="vertical" component={false}>
             <SearchBox
               label="Filter formulas"
+              hideLabel
               value={query}
-              placeholder="e.g. C(CH3)3"
+              placeholder="Filter, e.g. C(CH3)3"
               onChange={setQuery}
             />
-            <Tooltip title="Every isomer, one formula per line (the filter is ignored)">
-              <Button type="primary" icon={<Download className="size-4" />} onClick={handleDownload}>
-                Download {fileName}
-              </Button>
-            </Tooltip>
-            <Tooltip title="JSON: skeleton graph of every isomer as an adjacency list, hydrogen atoms left out (the filter is ignored)">
-              <Button icon={<Network className="size-4" />} onClick={handleGraphDownload}>
-                Download {graphFileName}
-              </Button>
-            </Tooltip>
-          </div>
-        </Form>
-      </Card>
+          </Form>
+          <Tooltip title={`${fileName}: every isomer, one formula per line (the filter is ignored)`}>
+            <Button icon={<Download className="size-4" />} onClick={handleDownload}>
+              Formulas
+            </Button>
+          </Tooltip>
+          <Tooltip
+            title={`${graphFileName}: skeleton graph of every isomer as an adjacency list, hydrogen atoms left out (the filter is ignored)`}
+          >
+            <Button icon={<Network className="size-4" />} onClick={handleGraphDownload}>
+              Graphs
+            </Button>
+          </Tooltip>
+        </div>
+      )}
 
-      <ListSummary total={all.length} shown={visible.length} expected={expectedCount} />
+      <h2 aria-live="polite" className="m-0 font-normal">
+        <span className="text-3xl font-bold tabular-nums wrap-anywhere">{formatCount(count)}</span>{' '}
+        <span className="text-base opacity-60">structural isomer{count === 1n ? '' : 's'}</span>
+      </h2>
 
-      {/* A new key resets the table to page 1 when the input changes */}
-      <IsomerList key={`${group.id}|${carbons}|${query}`} isomers={visible} />
-    </section>
+      {breakdown.length > 0 && (
+        <Typography.Text type="secondary" className="text-sm">
+          {breakdown.map((part, i) => (
+            <span key={part.group.id}>
+              {i > 0 && (
+                <span aria-hidden className="mx-2">
+                  ·
+                </span>
+              )}
+              {part.group.name}{' '}
+              <strong className="tabular-nums">{formatCount(part.count)}</strong>
+            </span>
+          ))}
+        </Typography.Text>
+      )}
+
+      {available ? (
+        <>
+          <ListSummary total={all.length} shown={visible.length} expected={expectedCount} />
+
+          {/* A new key resets the list to page 1 when the input changes */}
+          <IsomerList key={`${group.id}|${carbons}|${query}`} isomers={visible} />
+        </>
+      ) : (
+        <Alert
+          type="info"
+          showIcon
+          icon={<Info className="size-4" />}
+          title={`The full list of isomers is available up to ${MAX_LIST_CARBONS} carbon atoms.`}
+        />
+      )}
+    </Card>
   )
 }
