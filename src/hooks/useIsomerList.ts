@@ -12,7 +12,6 @@ export interface ListedIsomer {
   formula: string
 }
 
-/** Every isomer of `group` with `carbons` carbons, optionally filtered by a text query. */
 export function useIsomerList(group: FunctionalGroup, carbons: number, query: string) {
   const available = canListIsomers(group, carbons)
 
@@ -28,7 +27,6 @@ export function useIsomerList(group: FunctionalGroup, carbons: number, query: st
     return needle ? all.filter((isomer) => isomer.formula.toUpperCase().includes(needle)) : all
   }, [all, query])
 
-  // Count from the formula, to check the list against
   const expectedCount = countIsomers(group, carbons)
 
   return { available, formulas, all, visible, expectedCount }

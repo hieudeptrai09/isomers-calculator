@@ -10,7 +10,6 @@ interface NumberStepperProps {
   onChange: (value: number) => void
 }
 
-/** Integer input with − / + buttons, limited to [min, max]. */
 export function NumberStepper({ label, value, min, max, onChange }: NumberStepperProps) {
   const id = useId()
 

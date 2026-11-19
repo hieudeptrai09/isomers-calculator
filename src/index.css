@@ -1,9 +1,4 @@
-/*
- * Layer order: Tailwind's preflight (base) sits below antd, so it never resets
- * antd components, and Tailwind utilities sit above antd, so a className on an
- * antd component always wins. antd puts its styles in the `antd` layer through
- * <StyleProvider layer> (see AppProviders.tsx).
- */
+/* Preflight below antd so it never resets antd; utilities above so a className always wins */
 @layer theme, base, antd, components, utilities;
 
 @import 'tailwindcss';

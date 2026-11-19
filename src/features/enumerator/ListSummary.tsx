@@ -9,10 +9,7 @@ interface ListSummaryProps {
   expected: bigint
 }
 
-/**
- * The result card already shows the count, so this only says how many match the filter,
- * and warns if the list disagrees with the calculator.
- */
+/** Only shows how many match the filter, and a warning if the list disagrees with the calculator. */
 export function ListSummary({ total, shown, expected }: ListSummaryProps) {
   const filtered = shown !== total
   const matches = BigInt(total) === expected

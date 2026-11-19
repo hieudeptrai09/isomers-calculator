@@ -4,7 +4,6 @@ interface MolecularFormulaProps {
   parts: readonly FormulaPart[]
 }
 
-/** Renders a molecular formula such as C4H10O or CnH2n+2O with subscripts. */
 export function MolecularFormula({ parts }: MolecularFormulaProps) {
   return (
     <span className="whitespace-nowrap">

@@ -23,7 +23,6 @@ interface EnumeratorPanelProps {
   breakdown: readonly { group: FunctionalGroup; count: bigint }[]
 }
 
-/** The isomer count, and the list of every isomer with a filter and downloads. */
 export function EnumeratorPanel({ group, carbons, count, breakdown }: EnumeratorPanelProps) {
   const { message } = App.useApp()
   const [query, setQuery] = useState('')

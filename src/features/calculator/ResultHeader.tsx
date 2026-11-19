@@ -11,7 +11,6 @@ interface ResultHeaderProps {
   formula: readonly FormulaPart[]
 }
 
-/** What the chosen compound is: name, molecular formula, structure and general formula. */
 export function ResultHeader({ group, carbons, generalFormula, formula }: ResultHeaderProps) {
   const tooFewCarbons = carbons < group.minCarbons
 

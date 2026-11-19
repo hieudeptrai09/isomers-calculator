@@ -1,14 +1,10 @@
 /**
- * Lists every alkyl group with n carbons as a condensed structural formula.
+ * Each alkyl group is stored in two forms:
+ *  - `forward`:  attachment carbon on the right, e.g. "(CH3)2CH-CH2"
+ *  - `reversed`: attachment carbon on the left,  e.g. "CH2-CH(CH3)2"
+ * Main chains are written with `forward`, branches in parentheses with `reversed`.
  *
- * Each group is stored twice:
- *  - `forward`:  attachment carbon on the RIGHT,  e.g. "(CH3)2CH-CH2"
- *  - `reversed`: attachment carbon on the LEFT,   e.g. "CH2-CH(CH3)2"
- * A larger group writes its main chain with `forward` and its branches in
- * parentheses with `reversed`, so both forms are needed.
- *
- * Order within a size: one branch (CH2) first, then two branches (CH),
- * then three branches (C), each by increasing size of the smallest branch.
+ * Order within a size: CH2 roots, then CH, then C, each by increasing size of the smallest branch.
  */
 
 export interface AlkylGroup {
@@ -16,9 +12,7 @@ export interface AlkylGroup {
   reversed: string
 }
 
-// ---- Formula builders for the attachment carbon --------------------------
-
-/** Root is CH2 with one branch: R-CH2 */
+/** R-CH2 */
 function withOneBranch(branch: AlkylGroup): AlkylGroup {
   return {
     forward: `${branch.forward}-CH2`,
@@ -26,7 +20,7 @@ function withOneBranch(branch: AlkylGroup): AlkylGroup {
   }
 }
 
-/** Root is CH with two identical branches: (R)2CH */
+/** (R)2CH */
 function withTwoSameBranches(branch: AlkylGroup): AlkylGroup {
   return {
     forward: `(${branch.forward})2CH`,
@@ -34,7 +28,7 @@ function withTwoSameBranches(branch: AlkylGroup): AlkylGroup {
   }
 }
 
-/** Root is CH, written along `main`, with `side` in parentheses: R-CH(R') */
+/** R-CH(R'), R along `main` */
 function withTwoBranches(main: AlkylGroup, side: AlkylGroup): AlkylGroup {
   return {
     forward: `${main.forward}-CH(${side.reversed})`,
@@ -42,7 +36,7 @@ function withTwoBranches(main: AlkylGroup, side: AlkylGroup): AlkylGroup {
   }
 }
 
-/** Root is C with three identical branches: (R)3C */
+/** (R)3C */
 function withThreeSameBranches(branch: AlkylGroup): AlkylGroup {
   return {
     forward: `(${branch.forward})3C`,
@@ -50,7 +44,7 @@ function withThreeSameBranches(branch: AlkylGroup): AlkylGroup {
   }
 }
 
-/** Root is C, written along `main`, with two identical side branches: R-C(R')2 */
+/** R-C(R')2, R along `main` */
 function withTwinSideBranches(main: AlkylGroup, side: AlkylGroup): AlkylGroup {
   return {
     forward: `${main.forward}-C(${side.reversed})2`,
@@ -58,15 +52,13 @@ function withTwinSideBranches(main: AlkylGroup, side: AlkylGroup): AlkylGroup {
   }
 }
 
-/** Root is C, written along `main`, with two different side branches: R-C(R')(R'') */
+/** R-C(R')(R''), R along `main` */
 function withTwoSideBranches(main: AlkylGroup, first: AlkylGroup, second: AlkylGroup): AlkylGroup {
   return {
     forward: `${main.forward}-C(${first.reversed})(${second.reversed})`,
     reversed: `C(${second.reversed})(${first.reversed})-${main.reversed}`,
   }
 }
-
-// ---- Enumeration --------------------------------------------------------
 
 type GroupTable = AlkylGroup[][]
 
@@ -121,13 +113,12 @@ function* groupsOfSize(table: GroupTable, carbons: number) {
   }
 }
 
-// Each size is built from smaller ones, so the table grows on demand.
 const cache: GroupTable = [
   [{ forward: 'H', reversed: 'H' }],
   [{ forward: 'CH3', reversed: 'CH3' }],
 ]
 
-/** Returns every alkyl group with `carbons` carbons (0 gives just H). */
+/** 0 carbons gives just H. */
 export function getAlkylGroups(carbons: number): readonly AlkylGroup[] {
   if (!Number.isInteger(carbons) || carbons < 0) {
     throw new RangeError(`carbons must be a non-negative integer, got ${carbons}`)

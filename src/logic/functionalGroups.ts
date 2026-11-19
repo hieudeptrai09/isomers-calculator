@@ -1,11 +1,7 @@
 /**
- * Compound classes the calculator offers, and how to count their isomers.
- *
- * Scope of every count: structural (constitutional) isomers of open-chain
- * compounds that contain exactly one of the given group and are otherwise
- * saturated. Stereoisomers (cis/trans, enantiomers) are not counted.
- *
- * "R" below is an alkyl group; alkylCount(0) = 1 lets R be H where allowed.
+ * Counts are structural isomers of open-chain compounds with exactly one of the
+ * given group and otherwise saturated; stereoisomers are not counted.
+ * "R" is an alkyl group; alkylCount(0) = 1 lets R be H where allowed.
  */
 import {
   alkaneCount,
@@ -27,10 +23,8 @@ import {
   type IsomerLister,
 } from './isomerFormulas.ts'
 
-/** Largest carbon count the calculator offers. */
 export const MAX_COUNT_CARBONS = 50
 
-/** Largest carbon count for which every isomer can be listed (downloaded). */
 export const MAX_LIST_CARBONS = 13
 
 export type GroupCategory = 'Hydrocarbons' | 'Oxygen' | 'Nitrogen' | 'Chlorine'
@@ -52,7 +46,6 @@ export interface FunctionalGroup {
   pattern: string
   formula: FormulaRule
   minCarbons: number
-  /** Extra explanation shown with the result */
   note?: string
   /** For a combined class: the ids of the classes it adds up */
   parts?: readonly string[]
@@ -81,7 +74,6 @@ const formula = (
 ): FormulaRule => ({ hydrogen: { perCarbon, offset }, others })
 
 const GROUPS: readonly FunctionalGroup[] = [
-  // ---- Hydrocarbons ----
   {
     id: 'alkane',
     name: 'Alkanes',
@@ -113,7 +105,6 @@ const GROUPS: readonly FunctionalGroup[] = [
     list: alkynes,
   },
 
-  // ---- Oxygen ----
   {
     id: 'alcohol',
     name: 'Alcohols',
@@ -176,7 +167,6 @@ const GROUPS: readonly FunctionalGroup[] = [
     list: hydrogenOrAlkylBridge('COO'),
   },
 
-  // ---- Nitrogen ----
   {
     id: 'amine',
     name: 'Amines (all)',
@@ -273,7 +263,6 @@ const GROUPS: readonly FunctionalGroup[] = [
     list: terminal('CN', 1),
   },
 
-  // ---- Chlorine ----
   {
     id: 'chloroalkane',
     name: 'Chloroalkanes',
@@ -315,12 +304,11 @@ export function countIsomers(group: FunctionalGroup, carbons: number): bigint {
   return carbons < group.minCarbons ? 0n : group.count(carbons)
 }
 
-/** True when the isomers of `group` with `carbons` carbons can be listed. */
 export function canListIsomers(group: FunctionalGroup, carbons: number): boolean {
   return carbons >= group.minCarbons && carbons <= MAX_LIST_CARBONS
 }
 
-/** Every isomer of `group` with `carbons` carbons as a condensed formula; empty outside the listable range. */
+/** Empty outside the listable range. */
 export function listIsomers(group: FunctionalGroup, carbons: number): string[] {
   return canListIsomers(group, carbons) ? group.list(carbons) : []
 }

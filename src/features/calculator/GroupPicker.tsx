@@ -6,7 +6,6 @@ interface GroupPickerProps {
   onChange: (groupId: string) => void
 }
 
-/** Functional groups as selectable tags, grouped by category. */
 export function GroupPicker({ value, onChange }: GroupPickerProps) {
   return (
     <Form.Item label="Functional group" className="mb-0">

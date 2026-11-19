@@ -7,7 +7,6 @@ import { EnumeratorPanel } from '../enumerator/EnumeratorPanel.tsx'
 import { GroupPicker } from './GroupPicker.tsx'
 import { ResultHeader } from './ResultHeader.tsx'
 
-/** Number of isomers for a chosen carbon number and functional group. */
 export function CalculatorPanel() {
   const [carbons, setCarbons] = useState(4)
   const [groupId, setGroupId] = useState('alcohol')

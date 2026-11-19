@@ -10,7 +10,7 @@ interface IsomerListProps {
   isomers: readonly ListedIsomer[]
 }
 
-/** Paged, numbered list of formulas. Give it a new `key` to go back to page 1. */
+/** Give it a new `key` to go back to page 1. */
 export function IsomerList({ isomers }: IsomerListProps) {
   const [page, setPage] = useState(1)
 

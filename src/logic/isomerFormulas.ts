@@ -1,23 +1,12 @@
 /**
- * Lists every isomer of a compound class as a condensed structural formula.
- *
- * Each list is built the same way its count is in functionalGroups.ts
- * (the same pairs, triples and ordered pairs of alkyl groups), so the
- * length of a list always equals the count.
- *
- * Alkyl groups R come from alkylEnumeration.ts; R with 0 carbons is H.
- * In a formula the group on the left is written with its attachment carbon
- * on the right ("CH3-CH2-"), the group on the right the other way round,
- * and side groups in parentheses, e.g. "CH3-N(CH3)-CH2-CH3".
+ * Each list is built the same way as its count in functionalGroups.ts, so its
+ * length always equals the count. R with 0 carbons is H.
  */
 import { getAlkylGroups as alkyls, type AlkylGroup } from './alkylEnumeration.ts'
 
-/** Things of a given carbon count, e.g. alkyl groups. */
 type Table<T> = (carbons: number) => readonly T[]
 
 export type IsomerLister = (carbons: number) => string[]
-
-// ---- Combinations (mirror the counting helpers in alkylCounts.ts) --------
 
 /** Unordered pairs {x, y}, sizes adding up to `total`, each >= minSize; the smaller size comes first. */
 function* pairs<T>(table: Table<T>, total: number, minSize: number): Generator<[T, T]> {
@@ -61,7 +50,6 @@ function* orderedPairs<A, B>(
   }
 }
 
-/** Remembers the list for each size, since the same sizes are asked for many times. */
 function cached<T>(build: (carbons: number) => T[]): Table<T> {
   const cache = new Map<number, T[]>()
   return (carbons) => {
@@ -70,8 +58,6 @@ function cached<T>(build: (carbons: number) => T[]): Table<T> {
     return list
   }
 }
-
-// ---- Writing formulas ----------------------------------------------------
 
 const isH = (group: AlkylGroup) => group.forward === 'H'
 
@@ -93,10 +79,7 @@ function sides(groups: readonly AlkylGroup[]): string {
   return text
 }
 
-/** Unordered pairs of alkyl groups {R′, R″} by total carbon count. */
 const alkylPairs = cached((carbons) => [...pairs(alkyls, carbons, 1)])
-
-// ---- Compound classes ----------------------------------------------------
 
 /** R–suffix, where the functional group itself has `groupCarbons` carbons (R may then be H). */
 export const terminal =

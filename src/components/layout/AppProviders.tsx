@@ -19,7 +19,6 @@ const darkTheme: ThemeConfig = {
   token: { ...sharedToken, colorPrimary: '#0d9488' },
 }
 
-/** antd theme (follows the system light / dark setting) and the antd App context. */
 export function AppProviders({ children }: { children: ReactNode }) {
   const dark = usePrefersDark()
 

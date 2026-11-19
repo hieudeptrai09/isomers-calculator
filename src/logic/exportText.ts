@@ -1,31 +1,23 @@
 import type { FunctionalGroup } from './functionalGroups.ts'
 import { formulaToGraph, type Element } from './moleculeGraph.ts'
 
-/** Text file content: one formula per line, CRLF endings. */
+/** One formula per line, CRLF endings. */
 export function toIsomerListFile(formulas: readonly string[]): string {
   return formulas.map((formula) => `${formula}\r\n`).join('')
 }
 
-/** Download file name, e.g. "alcohol-4.txt". */
 export function isomerListFileName(group: FunctionalGroup, carbons: number): string {
   return `${group.id}-${carbons}.txt`
 }
 
-// ---- Skeleton graphs as JSON ------------------------------------------------
-
-/** One atom (vertex) with its adjacency list. */
 export interface AtomJson {
   /** 0-based; equals the atom's index in `atoms` */
   id: number
   element: Element
-  /**
-   * ids of the bonded atoms, increasing. A bond of order k counts as k edges,
-   * so a double-bonded neighbour is listed twice and a triple-bonded one three times.
-   */
+  /** Increasing; a neighbour bonded with order k is listed k times */
   neighbors: number[]
 }
 
-/** One isomer in the JSON file. */
 export interface IsomerGraphJson {
   formula: string
   atoms: AtomJson[]
@@ -58,11 +50,7 @@ function toIsomerGraphJson(formula: string): IsomerGraphJson {
   }
 }
 
-/**
- * JSON file with the skeleton graph of every isomer as an adjacency list.
- * Valid JSON, written with one isomer per line so it stays compact
- * (the largest lists have tens of thousands of isomers).
- */
+/** One isomer per line, to stay compact for lists of tens of thousands of isomers. */
 export function toGraphListJson(
   group: FunctionalGroup,
   carbons: number,
@@ -82,7 +70,6 @@ export function toGraphListJson(
   return ['{', ...head, '  "isomers": [', ...(isomers.length ? [isomers.join(',\n')] : []), '  ]', '}', ''].join('\n')
 }
 
-/** Download file name for the graphs, e.g. "alcohol-4-graphs.json". */
 export function graphListFileName(group: FunctionalGroup, carbons: number): string {
   return `${group.id}-${carbons}-graphs.json`
 }

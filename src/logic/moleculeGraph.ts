@@ -1,9 +1,5 @@
 /**
- * Turns a condensed formula into the graph of its skeleton.
- *
- * Vertices are the heavy atoms (C, O, N, Cl), edges are the bonds between
- * them, each with its bond order. Hydrogen atoms are left out, as in a
- * skeletal formula; they follow from the valences.
+ * Skeleton graph: heavy atoms (C, O, N, Cl) and the bonds between them; hydrogens are left out.
  *
  * Only formulas written the way isomerFormulas.ts writes them are read:
  *  - atoms and groups such as CH3, CH, C, OH, NH2, CO, COO, COCl, CONH, CN, Cl
@@ -19,7 +15,6 @@ export type Element = 'C' | 'O' | 'N' | 'Cl'
 export type BondOrder = 1 | 2 | 3
 
 export interface Neighbour {
-  /** 0-based index of the neighbouring atom */
   atom: number
   order: BondOrder
 }
