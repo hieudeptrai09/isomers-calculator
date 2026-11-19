@@ -126,14 +126,6 @@ export const tertiaryAmides: IsomerLister = (n) =>
     ([r, [a, b]]) => `${before(r)}CON${sides([a])}${after(b)}`,
   )
 
-/** R–CO–O–CO–R′; an acyl group with c carbons is R–CO– with c − 1 carbons in R */
-export const anhydrides: IsomerLister = (n) => {
-  const acyl: Table<AlkylGroup> = (carbons) => alkyls(carbons - 1)
-  return [...pairs(acyl, n, 1)].map(
-    ([a, b]) => `${before(a)}CO-O-${isH(b) ? 'CHO' : `CO-${b.reversed}`}`,
-  )
-}
-
 /** R–C≡C–R′, either may be H */
 export const alkynes: IsomerLister = (n) =>
   [...pairs(alkyls, n - 2, 0)].map(([a, b]) => `${before(a)}C≡C${after(b)}`)

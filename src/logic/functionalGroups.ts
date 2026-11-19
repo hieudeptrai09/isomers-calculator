@@ -19,7 +19,6 @@ import {
   alkanes,
   alkenes,
   alkynes,
-  anhydrides,
   bridge,
   hydrogenOrAlkylBridge,
   terminal,
@@ -34,14 +33,9 @@ export const MAX_COUNT_CARBONS = 50
 /** Largest carbon count for which every isomer can be listed (downloaded). */
 export const MAX_LIST_CARBONS = 13
 
-export type GroupCategory = 'Hydrocarbons' | 'Oxygen' | 'Nitrogen' | 'Halogen & sulfur'
+export type GroupCategory = 'Hydrocarbons' | 'Oxygen' | 'Nitrogen' | 'Chlorine'
 
-export const GROUP_CATEGORIES: readonly GroupCategory[] = [
-  'Hydrocarbons',
-  'Oxygen',
-  'Nitrogen',
-  'Halogen & sulfur',
-]
+export const GROUP_CATEGORIES: readonly GroupCategory[] = ['Hydrocarbons', 'Oxygen', 'Nitrogen', 'Chlorine']
 
 /** Molecular formula CnH(a·n+b)…, e.g. alcohols: hydrogens 2n+2, plus one O. */
 export interface FormulaRule {
@@ -74,8 +68,6 @@ const hydrogenOrAlkylThenAlkyl = (total: number) => orderedPairs(alkyl, alkyl, t
 
 /** One carbon of a C=C with its two substituents (H or alkyl); `carbons` includes that carbon. */
 const alkeneHalf: CountBySize = (carbons) => unorderedPairs(alkyl, carbons - 1, 0)
-/** Acyl group R–CO– with `carbons` carbons including the C=O carbon. */
-const acyl: CountBySize = (carbons) => alkyl(carbons - 1)
 
 const primaryAmines = terminal('NH2')
 const secondaryAmines = bridge('NH')
@@ -185,16 +177,6 @@ const GROUPS: readonly FunctionalGroup[] = [
     count: (n) => hydrogenOrAlkylThenAlkyl(n - 1),
     list: hydrogenOrAlkylBridge('COO'),
   },
-  {
-    id: 'anhydride',
-    name: 'Acid anhydrides',
-    category: 'Oxygen',
-    pattern: 'R–CO–O–CO–R′',
-    formula: formula(2, -2, ['O', 3]),
-    minCarbons: 2,
-    count: (n) => unorderedPairs(acyl, n, 1),
-    list: anhydrides,
-  },
 
   // ---- Nitrogen ----
   {
@@ -293,37 +275,28 @@ const GROUPS: readonly FunctionalGroup[] = [
     list: terminal('CN', 1),
   },
 
-  // ---- Halogen & sulfur ----
+  // ---- Chlorine ----
   {
-    id: 'haloalkane',
-    name: 'Haloalkanes',
-    category: 'Halogen & sulfur',
-    pattern: 'R–X',
-    formula: formula(2, 1, ['X', 1]),
+    id: 'chloroalkane',
+    name: 'Chloroalkanes',
+    category: 'Chlorine',
+    pattern: 'R–Cl',
+    formula: formula(2, 1, ['Cl', 1]),
     minCarbons: 1,
-    note: 'One halogen atom X (F, Cl, Br or I).',
+    note: 'One Cl atom. The count is the same for F, Br or I.',
     count: alkyl,
-    list: terminal('X'),
+    list: terminal('Cl'),
   },
   {
-    id: 'thiol',
-    name: 'Thiols',
-    category: 'Halogen & sulfur',
-    pattern: 'R–SH',
-    formula: formula(2, 2, ['S', 1]),
+    id: 'acyl-chloride',
+    name: 'Acyl chlorides',
+    category: 'Chlorine',
+    pattern: 'R–COCl',
+    formula: formula(2, -1, ['Cl', 1], ['O', 1]),
     minCarbons: 1,
-    count: alkyl,
-    list: terminal('SH'),
-  },
-  {
-    id: 'sulfide',
-    name: 'Sulfides (thioethers)',
-    category: 'Halogen & sulfur',
-    pattern: 'R–S–R′',
-    formula: formula(2, 2, ['S', 1]),
-    minCarbons: 2,
-    count: pairsOfAlkyl,
-    list: bridge('S'),
+    note: 'R may be H (formyl chloride). The count is the same for other acyl halides.',
+    count: (n) => alkyl(n - 1),
+    list: terminal('COCl', 1),
   },
 ]
 

@@ -1,12 +1,12 @@
 /**
  * Turns a condensed formula into the graph of its skeleton.
  *
- * Vertices are the heavy atoms (C, O, N, S, X), edges are the bonds between
+ * Vertices are the heavy atoms (C, O, N, Cl), edges are the bonds between
  * them, each with its bond order. Hydrogen atoms are left out, as in a
  * skeletal formula; they follow from the valences.
  *
  * Only formulas written the way isomerFormulas.ts writes them are read:
- *  - atoms and groups such as CH3, CH, C, OH, NH2, CO, COO, CONH, CN
+ *  - atoms and groups such as CH3, CH, C, OH, NH2, CO, COO, COCl, CONH, CN, Cl
  *  - "-", "=" and "≡" between neighbours along the main chain
  *  - "(…)" right after an atom: side groups bonded to it by their first atom,
  *    e.g. CH(CH3)2
@@ -15,7 +15,7 @@
  *  - "H" next to a group, as in HCOO- or C≡CH: an implicit hydrogen
  */
 
-export type Element = 'C' | 'O' | 'N' | 'S' | 'X'
+export type Element = 'C' | 'O' | 'N' | 'Cl'
 export type BondOrder = 1 | 2 | 3
 
 export interface Neighbour {
@@ -47,6 +47,8 @@ const carbonyl: Fragment = { atoms: ['C', 'O'], bonds: [[0, 1, 2]], entry: 0, ex
 const carboxyl: Fragment = { atoms: ['C', 'O', 'O'], bonds: [[0, 1, 2], [0, 2, 1]], entry: 0, exit: 2 }
 /** –C(=O)–N<: amides */
 const amide: Fragment = { atoms: ['C', 'O', 'N'], bonds: [[0, 1, 2], [0, 2, 1]], entry: 0, exit: 2 }
+/** –C(=O)–Cl: acyl chlorides */
+const acylChloride: Fragment = { atoms: ['C', 'O', 'Cl'], bonds: [[0, 1, 2], [0, 2, 1]], entry: 0, exit: 2 }
 /** –C≡N */
 const nitrile: Fragment = { atoms: ['C', 'N'], bonds: [[0, 1, 3]], entry: 0, exit: 1 }
 
@@ -55,6 +57,7 @@ const TOKENS: readonly (readonly [string, Fragment | null])[] = [
   ['CONH2', amide],
   ['CONH', amide],
   ['COOH', carboxyl],
+  ['COCl', acylChloride],
   ['CON', amide],
   ['COO', carboxyl],
   ['CHO', carbonyl],
@@ -67,12 +70,10 @@ const TOKENS: readonly (readonly [string, Fragment | null])[] = [
   ['CH', atom('C')],
   ['OH', atom('O')],
   ['NH', atom('N')],
-  ['SH', atom('S')],
+  ['Cl', atom('Cl')],
   ['C', atom('C')],
   ['O', atom('O')],
   ['N', atom('N')],
-  ['S', atom('S')],
-  ['X', atom('X')],
   ['H', null],
 ]
 
