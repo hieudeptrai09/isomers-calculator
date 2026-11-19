@@ -1,9 +1,14 @@
 import { Alert, App, Button, Card, Form, Tooltip } from 'antd'
-import { Download, Info } from 'lucide-react'
+import { Download, Info, Network } from 'lucide-react'
 import { useState } from 'react'
 import { SearchBox } from '../../components/common/SearchBox.tsx'
 import { useIsomerList } from '../../hooks/useIsomerList.ts'
-import { isomerListFileName, toIsomerListFile } from '../../logic/exportText.ts'
+import {
+  graphListFileName,
+  isomerListFileName,
+  toGraphListJson,
+  toIsomerListFile,
+} from '../../logic/exportText.ts'
 import { MAX_LIST_CARBONS, type FunctionalGroup } from '../../logic/functionalGroups.ts'
 import { downloadText } from '../../utils/downloadText.ts'
 import { formatCount } from '../../utils/formatCount.ts'
@@ -22,6 +27,7 @@ export function EnumeratorPanel({ group, carbons }: EnumeratorPanelProps) {
 
   const { available, formulas, all, visible, expectedCount } = useIsomerList(group, carbons, query)
   const fileName = isomerListFileName(group, carbons)
+  const graphFileName = graphListFileName(group, carbons)
 
   // Below the group's minimum the result card already explains why there is nothing
   if (carbons < group.minCarbons) return null
@@ -42,6 +48,12 @@ export function EnumeratorPanel({ group, carbons }: EnumeratorPanelProps) {
     message.success(`Saved ${formatCount(formulas.length)} formulas to ${fileName}`)
   }
 
+  // Built on click only: the file can be a few MB for 13 carbons
+  const handleGraphDownload = () => {
+    downloadText(graphFileName, toGraphListJson(group, carbons, formulas), 'application/json')
+    message.success(`Saved ${formatCount(formulas.length)} graphs to ${graphFileName}`)
+  }
+
   return (
     <section className="flex flex-col gap-5" aria-label="All isomers">
       <Card>
@@ -56,6 +68,11 @@ export function EnumeratorPanel({ group, carbons }: EnumeratorPanelProps) {
             <Tooltip title="Every isomer, one formula per line (the filter is ignored)">
               <Button type="primary" icon={<Download className="size-4" />} onClick={handleDownload}>
                 Download {fileName}
+              </Button>
+            </Tooltip>
+            <Tooltip title="JSON: skeleton graph of every isomer as an adjacency list, hydrogen atoms left out (the filter is ignored)">
+              <Button icon={<Network className="size-4" />} onClick={handleGraphDownload}>
+                Download {graphFileName}
               </Button>
             </Tooltip>
           </div>
