@@ -1,5 +1,5 @@
 import type { FunctionalGroup } from './functionalGroups.ts'
-import { formulaToGraph, type Element } from './moleculeGraph.ts'
+import { formulaToGraph, type Adjacency } from './moleculeGraph.ts'
 
 /** One formula per line, CRLF endings. */
 export function toIsomerListFile(formulas: readonly string[]): string {
@@ -10,44 +10,30 @@ export function isomerListFileName(group: FunctionalGroup, carbons: number): str
   return `${group.id}-${carbons}.txt`
 }
 
-export interface AtomJson {
-  /** 0-based; equals the atom's index in `atoms` */
-  id: number
-  element: Element
-  /** Increasing; a neighbour bonded with order k is listed k times */
-  neighbors: number[]
-}
-
-export interface IsomerGraphJson {
-  formula: string
-  atoms: AtomJson[]
-}
-
 export interface GraphListJson {
+  /** Name and pattern of the class, e.g. "Alcohols: R–OH" */
   group: string
-  name: string
   carbons: number
   count: number
   format: string
-  isomers: IsomerGraphJson[]
+  /** One adjacency list per isomer, in the same order as the formula list (see formatNote) */
+  isomers: Adjacency[]
 }
 
-const FORMAT_NOTE =
-  'Skeleton graph of each isomer as an adjacency list, hydrogen atoms left out. ' +
-  'Each atom has an id (from 0, equal to its index in "atoms"), its element and the ids of ' +
-  'its neighbors. A double bond counts as two edges, a triple bond as three, so such a ' +
-  'neighbor is listed two or three times.'
-
-function toIsomerGraphJson(formula: string): IsomerGraphJson {
-  const { atoms, adjacency } = formulaToGraph(formula)
-  return {
-    formula,
-    atoms: atoms.map((element, id) => ({
-      id,
-      element,
-      neighbors: adjacency[id].flatMap(({ atom, order }) => Array<number>(order).fill(atom)),
-    })),
-  }
+/**
+ * How to read the file, without needing anything else, e.g.
+ * "… Vertices: 0 = OH; 1, 2, … = the carbons of the alkyl groups."
+ */
+function formatNote(group: FunctionalGroup): string {
+  const vertices = group.graphVertices.map((vertex, id) => `${id} = ${vertex}`)
+  const firstCarbon = group.graphVertices.length
+  const carbons = firstCarbon > 0 ? 'the carbons of the alkyl groups' : 'the carbons'
+  vertices.push(`${firstCarbon}, ${firstCarbon + 1}, … = ${carbons}`)
+  const note =
+    'Each entry of isomers is the skeleton graph of one isomer (hydrogen atoms left out), ' +
+    'written as an adjacency list: entry[i] lists the neighbors of vertex i. ' +
+    `Vertices: ${vertices.join('; ')}.`
+  return group.graphNote ? `${note} ${group.graphNote}` : note
 }
 
 /** One isomer per line, to stay compact for lists of tens of thousands of isomers. */
@@ -57,16 +43,15 @@ export function toGraphListJson(
   formulas: readonly string[],
 ): string {
   const info: Omit<GraphListJson, 'isomers'> = {
-    group: group.id,
-    name: group.name,
+    group: `${group.name}: ${group.pattern}`,
     carbons,
     count: formulas.length,
-    format: FORMAT_NOTE,
+    format: formatNote(group),
   }
   const head = Object.entries(info).map(
     ([key, value]) => `  ${JSON.stringify(key)}: ${JSON.stringify(value)},`,
   )
-  const isomers = formulas.map((formula) => `    ${JSON.stringify(toIsomerGraphJson(formula))}`)
+  const isomers = formulas.map((formula) => `    ${JSON.stringify(formulaToGraph(formula))}`)
   return ['{', ...head, '  "isomers": [', ...(isomers.length ? [isomers.join(',\n')] : []), '  ]', '}', ''].join('\n')
 }
 

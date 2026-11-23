@@ -64,7 +64,7 @@ export function EnumeratorPanel({ group, carbons, count, breakdown }: Enumerator
             </Button>
           </Tooltip>
           <Tooltip
-            title={`${graphFileName}: skeleton graph of every isomer as an adjacency list, hydrogen atoms left out (the filter is ignored)`}
+            title={`${graphFileName}: skeleton graph of every isomer as an adjacency list, functional group as vertex 0, hydrogen atoms left out (the filter is ignored)`}
           >
             <Button icon={<Network className="size-4" />} onClick={handleGraphDownload}>
               Graphs

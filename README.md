@@ -6,17 +6,17 @@ Pick a carbon number (1…50) and a functional group; the app shows the number o
 
 For up to 13 carbons, every isomer of the chosen group is listed below the result as condensed formulas such as `HCOO-CH(CH3)2`, with a search filter and pages. The list can be downloaded as `<group>-<n>.txt` (e.g. `ester-4.txt`, one formula per line). The list is built separately from the count, and its size is checked against it.
 
-The skeleton graph of every isomer can be downloaded too, as `<group>-<n>-graphs.json`. Only heavy atoms (C, O, N, Cl) are vertices; hydrogen is left out. Each atom is listed with its `id` (from 0, its index in `atoms`), its `element` and its adjacency list `neighbors`. A double bond counts as two edges and a triple bond as three, so that neighbour appears two or three times:
+The skeleton graph of every isomer can be downloaded too, as `<group>-<n>-graphs.json`, with `isomers` as one adjacency list (an array of arrays; hydrogen is left out) per isomer, in the same order as `<group>-<n>.txt`. The file explains itself: `group` gives the class with its pattern, and `format` says what each vertex is. The functional group comes first: one vertex 0 (`OH`, `CHO`, `COOH`, `O`, `NH`, `Cl`, …), or in esters and amides C=O as vertex 0 and the O or N bonded to it as vertex 1, so the two sides of R–COO–R′ and R–CO–N(R′)–R″ stay apart. The other carbons follow in the order they appear in the formula. Hydrocarbons have no functional group: their carbons are numbered from 0, and a double bond counts as two edges and a triple bond as three, so that neighbour appears two or three times. The `format` line in each file says what the vertices are for that group (from `graphVertices` and `graphNote` in `functionalGroups.ts`):
 
 ```json
 {
-  "group": "aldehyde", "name": "Aldehydes", "carbons": 2, "count": 1, "format": "…",
+  "group": "Esters: R–COO–R′",
+  "carbons": 3,
+  "count": 2,
+  "format": "Each entry of isomers is the skeleton graph of one isomer (hydrogen atoms left out), written as an adjacency list: entry[i] lists the neighbors of vertex i. Vertices: 0 = C=O (bonded to R); 1 = O (bonded to R′); 2, 3, … = the carbons of the alkyl groups.",
   "isomers": [
-    { "formula": "CH3-CHO", "atoms": [
-      { "id": 0, "element": "C", "neighbors": [1] },
-      { "id": 1, "element": "C", "neighbors": [0, 2, 2] },
-      { "id": 2, "element": "O", "neighbors": [1, 1] }
-    ] }
+    [[1],[0,2],[1,3],[2]],
+    [[1,2],[0,3],[0],[1]]
   ]
 }
 ```
@@ -44,7 +44,7 @@ src/
 │   ├── molecularFormula.ts    CnH2n+2O-style and C4H10O-style formulas
 │   ├── alkylEnumeration.ts    every alkyl group as a formula string
 │   ├── isomerFormulas.ts      every isomer of a class, built like its count
-│   ├── moleculeGraph.ts       condensed formula → skeleton graph (atoms + bonds)
+│   ├── moleculeGraph.ts       condensed formula → skeleton graph (adjacency list)
 │   └── exportText.ts          the downloadable "<group>-<n>.txt" and "<group>-<n>-graphs.json"
 ├── hooks/                     Connects the logic to React
 │   ├── useIsomerCount.ts      count + formulas for one group and carbon number

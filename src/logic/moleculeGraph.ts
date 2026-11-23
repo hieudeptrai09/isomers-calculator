@@ -1,5 +1,11 @@
 /**
- * Skeleton graph: heavy atoms (C, O, N, Cl) and the bonds between them; hydrogens are left out.
+ * Skeleton graph: one vertex per carbon, plus the functional group; hydrogens are left out.
+ * The functional group is one vertex (e.g. OH, CHO, COOH, O, NH, Cl), numbered 0, except in
+ * esters and amides: there C=O is vertex 0 and the O or N bonded to it is vertex 1, so the
+ * groups on either side stay apart.
+ *
+ * The other carbons follow in the order they appear in the formula. Hydrocarbons have no
+ * functional group, so their carbons start at 0.
  *
  * Only formulas written the way isomerFormulas.ts writes them are read:
  *  - atoms and groups such as CH3, CH, C, OH, NH2, CO, COO, COCl, CONH, CN, Cl
@@ -11,70 +17,49 @@
  *  - "H" next to a group, as in HCOO- or C≡CH: an implicit hydrogen
  */
 
-export type Element = 'C' | 'O' | 'N' | 'Cl'
 export type BondOrder = 1 | 2 | 3
 
-export interface Neighbour {
-  atom: number
-  order: BondOrder
-}
+/**
+ * adjacency[i]: neighbours of vertex i, in increasing order. A neighbour joined by a
+ * double or triple bond is listed two or three times.
+ */
+export type Adjacency = number[][]
 
-export interface MoleculeGraph {
-  /** Element of each atom, in the order the atoms appear in the formula */
-  atoms: Element[]
-  /** adjacency[i]: neighbours of atom i, by increasing index */
-  adjacency: Neighbour[][]
-}
-
-/** A group of atoms written as one token; the chain bonds to `entry` and continues from `exit`. */
-interface Fragment {
-  atoms: readonly Element[]
-  bonds: readonly (readonly [number, number, BondOrder])[]
-  entry: number
-  exit: number
-}
-
-const atom = (element: Element): Fragment => ({ atoms: [element], bonds: [], entry: 0, exit: 0 })
-
-/** C(=O)– bonded to the next atom by its carbon, as in ketones and aldehydes */
-const carbonyl: Fragment = { atoms: ['C', 'O'], bonds: [[0, 1, 2]], entry: 0, exit: 0 }
-/** –C(=O)–O–: esters and acids */
-const carboxyl: Fragment = { atoms: ['C', 'O', 'O'], bonds: [[0, 1, 2], [0, 2, 1]], entry: 0, exit: 2 }
-/** –C(=O)–N<: amides */
-const amide: Fragment = { atoms: ['C', 'O', 'N'], bonds: [[0, 1, 2], [0, 2, 1]], entry: 0, exit: 2 }
-/** –C(=O)–Cl: acyl chlorides */
-const acylChloride: Fragment = { atoms: ['C', 'O', 'Cl'], bonds: [[0, 1, 2], [0, 2, 1]], entry: 0, exit: 2 }
-/** –C≡N */
-const nitrile: Fragment = { atoms: ['C', 'N'], bonds: [[0, 1, 3]], entry: 0, exit: 1 }
+/**
+ * - carbon: a carbon outside the functional group
+ * - group: the functional group as one vertex
+ * - split group: C=O as vertex 0, bonded to the O or N after it as vertex 1 (–COO–, –CON<)
+ */
+type Token = 'carbon' | 'group' | 'split group'
 
 /** Tokens, longest first so that e.g. "COO" wins over "CO". `null` is an implicit hydrogen. */
-const TOKENS: readonly (readonly [string, Fragment | null])[] = [
-  ['CONH2', amide],
-  ['CONH', amide],
-  ['COOH', carboxyl],
-  ['COCl', acylChloride],
-  ['CON', amide],
-  ['COO', carboxyl],
-  ['CHO', carbonyl],
-  ['CH4', atom('C')],
-  ['CH3', atom('C')],
-  ['CH2', atom('C')],
-  ['NH2', atom('N')],
-  ['CO', carbonyl],
-  ['CN', nitrile],
-  ['CH', atom('C')],
-  ['OH', atom('O')],
-  ['NH', atom('N')],
-  ['Cl', atom('Cl')],
-  ['C', atom('C')],
-  ['O', atom('O')],
-  ['N', atom('N')],
+const TOKENS: readonly (readonly [string, Token | null])[] = [
+  ['CONH2', 'split group'],
+  ['CONH', 'split group'],
+  ['COOH', 'group'],
+  ['COCl', 'group'],
+  ['CON', 'split group'],
+  ['COO', 'split group'],
+  ['CHO', 'group'],
+  ['CH4', 'carbon'],
+  ['CH3', 'carbon'],
+  ['CH2', 'carbon'],
+  ['NH2', 'group'],
+  ['CO', 'group'],
+  ['CN', 'group'],
+  ['CH', 'carbon'],
+  ['OH', 'group'],
+  ['NH', 'group'],
+  ['Cl', 'group'],
+  ['C', 'carbon'],
+  ['O', 'group'],
+  ['N', 'group'],
   ['H', null],
 ]
 
 const BOND_SYMBOLS: Readonly<Record<string, BondOrder>> = { '-': 1, '=': 2, '≡': 3 }
 
-/** Attachment points of a parsed chain: its first and last atom on the main chain. */
+/** Attachment points of a parsed chain: its first and last vertex on the main chain. */
 interface Chain {
   first: number
   last: number
@@ -82,32 +67,42 @@ interface Chain {
 
 class FormulaReader {
   private pos = 0
-  readonly atoms: Element[] = []
-  readonly bonds: [number, number, BondOrder][] = []
+  /** Vertices in the order they appear in the formula: their number in the functional group, or null for a carbon */
+  private readonly vertices: (number | null)[] = []
+  private readonly bonds: [number, number, BondOrder][] = []
   private readonly text: string
 
   constructor(text: string) {
     this.text = text
   }
 
-  read(): MoleculeGraph {
+  read(): Adjacency {
     this.readChain()
     if (this.pos < this.text.length) this.fail('unexpected ")"')
 
-    const adjacency: Neighbour[][] = this.atoms.map(() => [])
+    const group = this.vertices.filter((vertex) => vertex !== null)
+    if (new Set(group).size !== group.length) this.fail('more than one functional group')
+
+    // The functional group keeps its numbers (0, or 0 and 1); the carbons follow
+    let next = group.length
+    const ids = this.vertices.map((vertex) => vertex ?? next++)
+
+    const adjacency: Adjacency = this.vertices.map(() => [])
     for (const [a, b, order] of this.bonds) {
-      adjacency[a].push({ atom: b, order })
-      adjacency[b].push({ atom: a, order })
+      for (let edge = 0; edge < order; edge++) {
+        adjacency[ids[a]].push(ids[b])
+        adjacency[ids[b]].push(ids[a])
+      }
     }
-    for (const neighbours of adjacency) neighbours.sort((x, y) => x.atom - y.atom)
-    return { atoms: this.atoms, adjacency }
+    for (const neighbours of adjacency) neighbours.sort((x, y) => x - y)
+    return adjacency
   }
 
   private readChain(): Chain {
     let first = -1
-    let last = -1 // exit atom of the previous group on the chain
-    let bond: BondOrder | null = null // bond symbol waiting for the next group
-    let prefixes: number[] = [] // side groups waiting for the next group
+    let last = -1 // exit vertex of the previous token on the chain
+    let bond: BondOrder | null = null // bond symbol waiting for the next vertex
+    let prefixes: number[] = [] // side groups waiting for the next vertex
 
     while (this.pos < this.text.length && this.text[this.pos] !== ')') {
       const char = this.text[this.pos]
@@ -129,18 +124,14 @@ class FormulaReader {
         continue
       }
 
-      const fragment = this.readToken()
-      if (!fragment) continue // implicit hydrogen
+      const token = this.readToken()
+      if (!token) continue // implicit hydrogen
 
-      const offset = this.atoms.length
-      this.atoms.push(...fragment.atoms)
-      for (const [a, b, order] of fragment.bonds) this.bond(offset + a, offset + b, order)
-      const entry = offset + fragment.entry
-
+      const [entry, exit] = this.addVertices(token)
       if (last !== -1) this.bond(last, entry, bond ?? 1)
       for (const prefix of prefixes) this.bond(prefix, entry, 1)
       if (first === -1) first = entry
-      last = offset + fragment.exit
+      last = exit
       bond = null
       prefixes = []
     }
@@ -162,7 +153,7 @@ class FormulaReader {
     if (count) this.pos += count.length
     const end = this.pos
 
-    // Each copy is a new set of atoms, so read the same text again
+    // Each copy is a new set of vertices, so read the same text again
     for (let copy = 1; copy < Number(count ?? 1); copy++) {
       this.pos = start
       chains.push(this.readChain())
@@ -171,11 +162,24 @@ class FormulaReader {
     return chains
   }
 
-  private readToken(): Fragment | null {
-    for (const [token, fragment] of TOKENS) {
-      if (this.text.startsWith(token, this.pos)) {
-        this.pos += token.length
-        return fragment
+  /** The vertices of one token; returns the one the chain bonds to and the one it continues from. */
+  private addVertices(token: Token): [entry: number, exit: number] {
+    if (token === 'carbon') {
+      const carbon = this.vertices.push(null) - 1
+      return [carbon, carbon]
+    }
+    const head = this.vertices.push(0) - 1
+    if (token === 'group') return [head, head]
+    const link = this.vertices.push(1) - 1 // the O or N after C=O
+    this.bond(head, link, 1)
+    return [head, link]
+  }
+
+  private readToken(): Token | null {
+    for (const [text, token] of TOKENS) {
+      if (this.text.startsWith(text, this.pos)) {
+        this.pos += text.length
+        return token
       }
     }
     return this.fail(`unknown symbol "${this.text[this.pos]}"`)
@@ -196,6 +200,6 @@ class FormulaReader {
 }
 
 /** Skeleton graph of a condensed formula such as "(CH3)2CH-COO-CH3". */
-export function formulaToGraph(formula: string): MoleculeGraph {
+export function formulaToGraph(formula: string): Adjacency {
   return new FormulaReader(formula).read()
 }
