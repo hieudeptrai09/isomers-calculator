@@ -65,3 +65,13 @@ export function nameFromGraph(groupId: string, graph: Adjacency): string {
 export function nameFromFormula(groupId: string, formula: string): string {
   return nameFromGraph(groupId, formulaToGraph(formula))
 }
+
+/** Like nameFromFormula, but "" if the naming rules fail (a bug, logged), so a list still shows. */
+export function tryNameFromFormula(groupId: string, formula: string): string {
+  try {
+    return nameFromFormula(groupId, formula)
+  } catch (error) {
+    console.error(error)
+    return ''
+  }
+}

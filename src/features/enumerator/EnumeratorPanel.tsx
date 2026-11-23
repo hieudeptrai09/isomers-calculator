@@ -16,6 +16,7 @@ import { downloadText } from '../../utils/downloadText.ts'
 import { formatCount } from '../../utils/formatCount.ts'
 import { IsomerList } from './IsomerList.tsx'
 import { ListSummary } from './ListSummary.tsx'
+import { NamingProgress } from './NamingProgress.tsx'
 
 interface EnumeratorPanelProps {
   group: FunctionalGroup
@@ -74,10 +75,10 @@ export function EnumeratorPanel({ group, carbons, count, breakdown }: Enumerator
         <div className="flex flex-wrap items-center gap-2">
           <Form layout="vertical" component={false}>
             <SearchBox
-              label="Filter formulas"
+              label="Filter by formula or name"
               hideLabel
               value={query}
-              placeholder="Filter, e.g. C(CH3)3"
+              placeholder="Formula or name, e.g. C(CH3)3"
               onChange={setQuery}
             />
           </Form>
@@ -123,12 +124,16 @@ export function EnumeratorPanel({ group, carbons, count, breakdown }: Enumerator
       )}
 
       {available ? (
-        <>
-          <ListSummary total={all.length} shown={visible.length} expected={expectedCount} />
+        visible ? (
+          <>
+            <ListSummary total={all.length} shown={visible.length} expected={expectedCount} />
 
-          {/* A new key resets the list to page 1 when the input changes */}
-          <IsomerList key={`${group.id}|${carbons}|${query}`} group={group} isomers={visible} />
-        </>
+            {/* A new key resets the list to page 1 when the input changes */}
+            <IsomerList key={`${group.id}|${carbons}|${query}`} group={group} isomers={visible} />
+          </>
+        ) : (
+          <NamingProgress />
+        )
       ) : (
         <Alert
           type="info"

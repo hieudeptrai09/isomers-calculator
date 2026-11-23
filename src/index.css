@@ -8,6 +8,16 @@
   --font-mono: ui-monospace, 'Cascadia Code', Consolas, monospace;
 }
 
+/* Fade in, e.g. animate-[appear_0.2s_ease-out_0.3s_both] to also wait 0.3 s first */
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
 :root {
   color-scheme: light dark;
   -webkit-font-smoothing: antialiased;

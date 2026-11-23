@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { Formula } from '../../components/common/Formula.tsx'
 import type { ListedIsomer } from '../../hooks/useIsomerList.ts'
 import type { FunctionalGroup } from '../../logic/functionalGroups.ts'
-import { nameFromFormula } from '../../logic/naming/index.ts'
+import { tryNameFromFormula } from '../../logic/naming/index.ts'
 import { formatCount } from '../../utils/formatCount.ts'
 
 const PAGE_SIZE = 100
@@ -13,25 +13,12 @@ interface IsomerListProps {
   isomers: readonly ListedIsomer[]
 }
 
-/**
- * IUPAC name, or "" if the naming rules fail (a bug, logged), so the list still shows.
- * Only the isomers on the current page are named, so long lists stay fast.
- */
-function safeName(group: FunctionalGroup, formula: string): string {
-  try {
-    return nameFromFormula(group.id, formula)
-  } catch (error) {
-    console.error(error)
-    return ''
-  }
-}
-
 /** Give it a new `key` to go back to page 1. */
 export function IsomerList({ group, isomers }: IsomerListProps) {
   const [page, setPage] = useState(1)
 
   if (isomers.length === 0) {
-    return <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description="No formula matches the search." />
+    return <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description="No formula or name matches the filter." />
   }
 
   const shown = isomers.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE)
@@ -49,7 +36,10 @@ export function IsomerList({ group, isomers }: IsomerListProps) {
           <li key={isomer.number} value={isomer.number} className="py-1.5 pl-2">
             <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5">
               <Formula value={isomer.formula} />
-              <span className="text-sm wrap-anywhere opacity-70">{safeName(group, isomer.formula)}</span>
+              {/* Only the isomers on the current page are named here, so long lists stay fast */}
+              <span className="text-sm wrap-anywhere opacity-70">
+                {tryNameFromFormula(group.id, isomer.formula)}
+              </span>
             </div>
           </li>
         ))}
