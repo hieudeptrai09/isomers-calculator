@@ -1,70 +1,62 @@
 # Isomer Calculator
 
-A web app for counting structural isomers of organic compounds, built with React, TypeScript and Vite.
+A web app that counts, lists and names the structural isomers of simple organic compounds.
 
-Pick a carbon number (1…50) and a functional group; the app shows the number of isomers, the molecular formula, and for combined classes (all amines, all amides) the count of each part. Values are exact (BigInt).
+## What you can do
 
-For up to 13 carbons, every isomer of the chosen group is listed below the result as condensed formulas such as `HCOO-CH(CH3)2`, with a search filter and pages. The list can be downloaded as `<group>-<n>.txt` (e.g. `ester-4.txt`, one formula per line). The list is built separately from the count, and its size is checked against it.
+**Count isomers.** Choose a functional group and a number of carbon atoms (1 to 50). The app shows:
 
-The skeleton graph of every isomer can be downloaded too, as `<group>-<n>-graphs.json`, with `isomers` as one adjacency list (an array of arrays; hydrogen is left out) per isomer, in the same order as `<group>-<n>.txt`. The file explains itself: `group` gives the class with its pattern, and `format` says what each vertex is. The functional group comes first: one vertex 0 (`OH`, `CHO`, `COOH`, `O`, `NH`, `Cl`, …), or in esters and amides C=O as vertex 0 and the O or N bonded to it as vertex 1, so the two sides of R–COO–R′ and R–CO–N(R′)–R″ stay apart. The other carbons follow in the order they appear in the formula. Hydrocarbons have no functional group: their carbons are numbered from 0, and a double bond counts as two edges and a triple bond as three, so that neighbour appears two or three times. The `format` line in each file says what the vertices are for that group (from `graphVertices` and `graphNote` in `functionalGroups.ts`):
+- how many structural isomers there are, as an exact number even when it has many digits
+- the molecular formula, both in general form (e.g. CₙH₂ₙ₊₂O) and for the chosen carbon number (e.g. C₄H₁₀O)
+- the structure pattern of the group, e.g. R–CO–R′ for ketones
+- for "all amines" and "all amides", how many of them are primary, secondary and tertiary
 
-```json
-{
-  "group": "Esters: R–COO–R′",
-  "carbons": 3,
-  "count": 2,
-  "format": "Each entry of isomers is the skeleton graph of one isomer (hydrogen atoms left out), written as an adjacency list: entry[i] lists the neighbors of vertex i. Vertices: 0 = C=O (bonded to R); 1 = O (bonded to R′); 2, 3, … = the carbons of the alkyl groups.",
-  "isomers": [
-    [[1],[0,2],[1,3],[2]],
-    [[1,2],[0,3],[0],[1]]
-  ]
-}
-```
+**See every isomer.** For small molecules, every isomer is listed below the count:
 
-Functional groups: alkanes, alkenes, alkynes · alcohols, ethers, aldehydes, ketones, carboxylic acids, esters · primary/secondary/tertiary amines and amides, nitriles · chloroalkanes, acyl chlorides.
+- each one as a condensed formula, such as `HCOO-CH(CH3)2`
+- with its IUPAC name next to it, such as `propan-2-yl methanoate`
+- a filter box to find formulas containing a given piece, e.g. `C(CH3)3`
+- 100 isomers per page
 
-Counts are structural isomers of open-chain compounds with exactly one such group and no other multiple bonds or rings. Stereoisomers are not counted separately.
+Lists go up to 13 carbon atoms. For aldehydes, carboxylic acids, acyl chlorides and nitriles they go up to 14, because the group itself holds one of the carbons.
+
+**Download the list.** There are two files:
+
+- **Formulas**: a text file with one formula per line
+- **Graphs**: a JSON file with the structure of every isomer as a graph of its atoms (hydrogen left out), in the same order as the formulas. The file describes its own format, so it can be used without this app, e.g. as input for other programs.
+
+## Functional groups
+
+| Category | Groups |
+|---|---|
+| Hydrocarbons | alkanes, alkenes, alkynes |
+| Oxygen | alcohols, ethers, aldehydes, ketones, carboxylic acids, esters |
+| Nitrogen | amines and amides (all, or primary / secondary / tertiary), nitriles |
+| Chlorine | chloroalkanes, acyl chlorides |
+
+## What is counted
+
+- Open-chain compounds only, without rings.
+- Exactly one of the chosen group. Apart from that one group, every carbon–carbon bond is single.
+- Structural isomers only: stereoisomers (cis/trans, R/S) are not counted separately.
+
+## About the names
+
+The names follow the IUPAC 2013 recommendations (preferred IUPAC names). There is one deliberate difference: systematic names are used where IUPAC keeps traditional ones. For example:
+
+- `methanoic acid`, not formic acid
+- `ethanoic acid`, not acetic acid
+- `ethanamide`, not acetamide
+- `ethyne`, not acetylene
+
+The rules for each group, with references to the IUPAC book, are in the [docs](docs/) folder.
+
+## Running it locally
 
 ```sh
 npm install
-npm run dev      # development server
-npm run build    # type-check + production build
-npm run lint
+npm run dev      # start the app in development mode
+npm run build    # check and build for production
 ```
 
-## Project layout
-
-Logic and UI are kept apart. `logic/` has no React in it, components only display data, and hooks connect the two.
-
-```
-src/
-├── logic/                     Pure TypeScript, no React
-│   ├── alkylCounts.ts         counting building blocks: alkyl groups, pairs/triples, alkanes
-│   ├── functionalGroups.ts    the list of functional groups and how each is counted
-│   ├── molecularFormula.ts    CnH2n+2O-style and C4H10O-style formulas
-│   ├── alkylEnumeration.ts    every alkyl group as a formula string
-│   ├── isomerFormulas.ts      every isomer of a class, built like its count
-│   ├── moleculeGraph.ts       condensed formula → skeleton graph (adjacency list)
-│   └── exportText.ts          the downloadable "<group>-<n>.txt" and "<group>-<n>-graphs.json"
-├── hooks/                     Connects the logic to React
-│   ├── useIsomerCount.ts      count + formulas for one group and carbon number
-│   └── useIsomerList.ts       the list for one group and carbon number + search filter
-├── utils/                     Small browser/format helpers
-│   ├── downloadText.ts
-│   └── formatCount.ts
-├── components/
-│   ├── common/                Reusable UI: Formula, MolecularFormula, NumberStepper, SearchBox
-│   └── layout/                AppHeader, AppProviders
-├── features/
-│   ├── calculator/            CalculatorPanel → GroupPicker, ResultCard, EnumeratorPanel
-│   └── enumerator/            EnumeratorPanel → ListSummary, IsomerList
-├── App.tsx                    Header + calculator
-└── index.css                  Design tokens and shared styles
-```
-
-Where to make common changes:
-
-- **Calculation or formula format** → `src/logic/` only
-- **Add or change a functional group** → one entry in `logic/functionalGroups.ts`, with its `count` and its `list` (the picker, result card and list update automatically)
-- **Range limits** → `MAX_COUNT_CARBONS` and `MAX_LIST_CARBONS` in `functionalGroups.ts`
-- **Look and feel** → tokens at the top of `index.css`, or the feature's own `.css` file
+Built with React, TypeScript and Vite. The chemistry (counting, listing, naming) is in `src/logic/`, and the naming rules for each group are in `src/logic/naming/groups/`.

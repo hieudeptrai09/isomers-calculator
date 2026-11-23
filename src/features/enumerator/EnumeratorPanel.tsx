@@ -9,7 +9,7 @@ import {
   toGraphListJson,
   toIsomerListFile,
 } from '../../logic/exportText.ts'
-import { MAX_LIST_CARBONS, type FunctionalGroup } from '../../logic/functionalGroups.ts'
+import { maxListCarbons, type FunctionalGroup } from '../../logic/functionalGroups.ts'
 import { downloadText } from '../../utils/downloadText.ts'
 import { formatCount } from '../../utils/formatCount.ts'
 import { IsomerList } from './IsomerList.tsx'
@@ -99,14 +99,14 @@ export function EnumeratorPanel({ group, carbons, count, breakdown }: Enumerator
           <ListSummary total={all.length} shown={visible.length} expected={expectedCount} />
 
           {/* A new key resets the list to page 1 when the input changes */}
-          <IsomerList key={`${group.id}|${carbons}|${query}`} isomers={visible} />
+          <IsomerList key={`${group.id}|${carbons}|${query}`} group={group} isomers={visible} />
         </>
       ) : (
         <Alert
           type="info"
           showIcon
           icon={<Info className="size-4" />}
-          title={`The full list of isomers is available up to ${MAX_LIST_CARBONS} carbon atoms.`}
+          title={`The full list of isomers is available up to ${maxListCarbons(group)} carbon atoms.`}
         />
       )}
     </Card>
