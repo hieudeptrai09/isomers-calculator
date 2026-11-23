@@ -20,10 +20,11 @@ A web app that counts, lists and names the structural isomers of simple organic 
 
 Lists go up to 13 carbon atoms. For aldehydes, carboxylic acids, acyl chlorides and nitriles they go up to 14, because the group itself holds one of the carbons.
 
-**Download the list.** There are two files:
+**Download the list.** There are three text files, one isomer per line, all in the same order:
 
-- **Formulas**: a text file with one formula per line
-- **Graphs**: a JSON file with the structure of every isomer as a graph of its atoms (hydrogen left out), in the same order as the formulas. The file describes its own format, so it can be used without this app, e.g. as input for other programs.
+- **Formulas**: the condensed formulas
+- **Names**: the IUPAC names
+- **Graphs**: the structure of each isomer as a graph of its atoms (hydrogen left out), written as an adjacency list such as `[[1],[0,2],[1,3],[2]]`, for use as input to other programs. A few lines starting with `//` at the top of the file say which vertex is which atom.
 
 ## Functional groups
 

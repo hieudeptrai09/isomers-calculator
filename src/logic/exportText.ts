@@ -1,60 +1,53 @@
 import type { FunctionalGroup } from './functionalGroups.ts'
-import { formulaToGraph, type Adjacency } from './moleculeGraph.ts'
+import { formulaToGraph } from './moleculeGraph.ts'
+import { nameFromFormula } from './naming/index.ts'
 
-/** One formula per line, CRLF endings. */
+/** One entry per line, CRLF endings. */
+function toLines(entries: readonly string[]): string {
+  return entries.map((entry) => `${entry}\r\n`).join('')
+}
+
+/** One formula per line. */
 export function toIsomerListFile(formulas: readonly string[]): string {
-  return formulas.map((formula) => `${formula}\r\n`).join('')
+  return toLines(formulas)
 }
 
 export function isomerListFileName(group: FunctionalGroup, carbons: number): string {
   return `${group.id}-${carbons}.txt`
 }
 
-export interface GraphListJson {
-  /** Name and pattern of the class, e.g. "Alcohols: R–OH" */
-  group: string
-  carbons: number
-  count: number
-  format: string
-  /** One adjacency list per isomer, in the same order as the formula list (see formatNote) */
-  isomers: Adjacency[]
+/** One name per line, in the same order as the formula list. Names every isomer, so it can take a few seconds. */
+export function toNameListFile(group: FunctionalGroup, formulas: readonly string[]): string {
+  return toLines(formulas.map((formula) => nameFromFormula(group.id, formula)))
+}
+
+export function nameListFileName(group: FunctionalGroup, carbons: number): string {
+  return `${group.id}-${carbons}-names.txt`
 }
 
 /**
- * How to read the file, without needing anything else, e.g.
- * "… Vertices: 0 = OH; 1, 2, … = the carbons of the alkyl groups."
+ * What the data itself does not say: which vertex is which atom. How the file relates
+ * to the formula list is said by the download button instead. E.g.
+ *   // Alcohols: R–OH, hydrogen atoms left out
+ *   // vertex 0 = OH
+ *   // vertex 1, 2, … = the carbons of the alkyl groups
  */
-function formatNote(group: FunctionalGroup): string {
-  const vertices = group.graphVertices.map((vertex, id) => `${id} = ${vertex}`)
+function graphHeader(group: FunctionalGroup): string[] {
   const firstCarbon = group.graphVertices.length
   const carbons = firstCarbon > 0 ? 'the carbons of the alkyl groups' : 'the carbons'
-  vertices.push(`${firstCarbon}, ${firstCarbon + 1}, … = ${carbons}`)
-  const note =
-    'Each entry of isomers is the skeleton graph of one isomer (hydrogen atoms left out), ' +
-    'written as an adjacency list: entry[i] lists the neighbors of vertex i. ' +
-    `Vertices: ${vertices.join('; ')}.`
-  return group.graphNote ? `${note} ${group.graphNote}` : note
+  return [
+    `// ${group.name}: ${group.pattern}, hydrogen atoms left out`,
+    ...group.graphVertices.map((vertex, id) => `// vertex ${id} = ${vertex}`),
+    `// vertex ${firstCarbon}, ${firstCarbon + 1}, … = ${carbons}`,
+    ...(group.graphNote ? [`// ${group.graphNote}`] : []),
+  ]
 }
 
-/** One isomer per line, to stay compact for lists of tens of thousands of isomers. */
-export function toGraphListJson(
-  group: FunctionalGroup,
-  carbons: number,
-  formulas: readonly string[],
-): string {
-  const info: Omit<GraphListJson, 'isomers'> = {
-    group: `${group.name}: ${group.pattern}`,
-    carbons,
-    count: formulas.length,
-    format: formatNote(group),
-  }
-  const head = Object.entries(info).map(
-    ([key, value]) => `  ${JSON.stringify(key)}: ${JSON.stringify(value)},`,
-  )
-  const isomers = formulas.map((formula) => `    ${JSON.stringify(formulaToGraph(formula))}`)
-  return ['{', ...head, '  "isomers": [', ...(isomers.length ? [isomers.join(',\n')] : []), '  ]', '}', ''].join('\n')
+/** The header, then one adjacency list per line, e.g. [[1],[0,2],[1,3],[2]]. */
+export function toGraphListFile(group: FunctionalGroup, formulas: readonly string[]): string {
+  return toLines([...graphHeader(group), ...formulas.map((formula) => JSON.stringify(formulaToGraph(formula)))])
 }
 
 export function graphListFileName(group: FunctionalGroup, carbons: number): string {
-  return `${group.id}-${carbons}-graphs.json`
+  return `${group.id}-${carbons}-graphs.txt`
 }

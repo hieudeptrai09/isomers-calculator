@@ -1,13 +1,15 @@
 import { Alert, App, Button, Card, Form, Tooltip, Typography } from 'antd'
-import { Download, Info, Network } from 'lucide-react'
+import { Download, Info, Network, Tag } from 'lucide-react'
 import { useState } from 'react'
 import { SearchBox } from '../../components/common/SearchBox.tsx'
 import { useIsomerList } from '../../hooks/useIsomerList.ts'
 import {
   graphListFileName,
   isomerListFileName,
-  toGraphListJson,
+  nameListFileName,
+  toGraphListFile,
   toIsomerListFile,
+  toNameListFile,
 } from '../../logic/exportText.ts'
 import { maxListCarbons, type FunctionalGroup } from '../../logic/functionalGroups.ts'
 import { downloadText } from '../../utils/downloadText.ts'
@@ -26,9 +28,11 @@ interface EnumeratorPanelProps {
 export function EnumeratorPanel({ group, carbons, count, breakdown }: EnumeratorPanelProps) {
   const { message } = App.useApp()
   const [query, setQuery] = useState('')
+  const [naming, setNaming] = useState(false)
 
   const { available, formulas, all, visible, expectedCount } = useIsomerList(group, carbons, query)
   const fileName = isomerListFileName(group, carbons)
+  const nameFileName = nameListFileName(group, carbons)
   const graphFileName = graphListFileName(group, carbons)
 
   // Below the group's minimum the header already explains why there is nothing
@@ -39,9 +43,28 @@ export function EnumeratorPanel({ group, carbons, count, breakdown }: Enumerator
     message.success(`Saved ${formatCount(formulas.length)} formulas to ${fileName}`)
   }
 
-  // Built on click only: the file can be a few MB for 13 carbons
+  // Naming every isomer takes a few seconds for the longest lists, so it runs on click only
+  const handleNameDownload = () => {
+    const key = 'name-download'
+    setNaming(true)
+    message.loading({ key, content: `Naming ${formatCount(formulas.length)} isomers…`, duration: 0 })
+    // Give the page a moment to show the message before the naming blocks it
+    setTimeout(() => {
+      try {
+        downloadText(nameFileName, toNameListFile(group, formulas))
+        message.success({ key, content: `Saved ${formatCount(formulas.length)} names to ${nameFileName}` })
+      } catch (error) {
+        console.error(error)
+        message.error({ key, content: 'Could not name every isomer, so nothing was saved.' })
+      } finally {
+        setNaming(false)
+      }
+    }, 50)
+  }
+
+  // Built on click only: the file can be a few MB for the longest lists
   const handleGraphDownload = () => {
-    downloadText(graphFileName, toGraphListJson(group, carbons, formulas), 'application/json')
+    downloadText(graphFileName, toGraphListFile(group, formulas))
     message.success(`Saved ${formatCount(formulas.length)} graphs to ${graphFileName}`)
   }
 
@@ -58,13 +81,18 @@ export function EnumeratorPanel({ group, carbons, count, breakdown }: Enumerator
               onChange={setQuery}
             />
           </Form>
-          <Tooltip title={`${fileName}: every isomer, one formula per line (the filter is ignored)`}>
+          <Tooltip title={`${fileName}: every isomer, also those hidden by the filter, one formula per line`}>
             <Button icon={<Download className="size-4" />} onClick={handleDownload}>
               Formulas
             </Button>
           </Tooltip>
+          <Tooltip title={`${nameFileName}: the IUPAC name of each line of ${fileName}`}>
+            <Button icon={<Tag className="size-4" />} loading={naming} onClick={handleNameDownload}>
+              Names
+            </Button>
+          </Tooltip>
           <Tooltip
-            title={`${graphFileName}: skeleton graph of every isomer as an adjacency list, functional group as vertex 0, hydrogen atoms left out (the filter is ignored)`}
+            title={`${graphFileName}: the skeleton graph of each line of ${fileName}, as an adjacency list`}
           >
             <Button icon={<Network className="size-4" />} onClick={handleGraphDownload}>
               Graphs
