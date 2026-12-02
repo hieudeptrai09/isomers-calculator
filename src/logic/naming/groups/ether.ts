@@ -42,7 +42,7 @@ export function nameEther(adjacency: Adjacency): string {
   const candidates = chains.map((chain) => chainCandidate(chain, { tree, nameBranch, atomPrefixes }))
   const best = keepBest(candidates, [
     longestChain, // Step 1.1
-    ...seniorityCriteria(assemble), // Steps 1.4–1.7 and 2.1–2.2
+    ...seniorityCriteria(assemble), // Steps 1.3–1.6 and 2.1–2.2
   ])
   return assemble(best)
 }

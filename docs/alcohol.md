@@ -4,7 +4,7 @@ Source: _Nomenclature of Organic Chemistry. IUPAC Recommendations and Preferred 
 
 - References are written as `[rule code, p.N]`.
 - `p.N` is the **PDF page number** of that file. This version has no printed page numbers.
-- The algorithm produces the **Preferred IUPAC Name (PIN)** of an unlabelled alcohol (no isotopes and no stereodescriptors).
+- The algorithm produces the **Preferred IUPAC Name (PIN)** of an alcohol, without stereodescriptors.
 
 ---
 
@@ -47,35 +47,24 @@ IF n = 1 THEN
 
 1.3  IF one chain remains THEN go to Step 2.
 
-1.4  Keep only the chains that give the OH suffix the LOWEST locant.
-                                                           [P-44.4.1 (h), p.401; P-44.4.1.8, p.407]
-     (With one OH on an acyclic tree, every longest chain through the C–OH
-      carbon gives the OH the same lowest locant, so this criterion never
-      decides here. It is listed because it comes before P-45 in the book's
-      order.)
-
-1.5  The other criteria of P-44.4.1 (multiple bonds, heteroatoms, isotopes,
-     stereo) do not apply, so the choice passes to P-45.  [P-44.4.1, p.401; P-44.0 Note 1, p.374;
-                                                           P-45.0, p.413]
-
-1.6  Keep only the chains with the MAXIMUM NUMBER of substituent prefixes.
+1.4  Keep only the chains with the MAXIMUM NUMBER of substituent prefixes.
      (Each prefix counts once, so "dimethyl" counts as 2.)   [P-45.2.1, p.415]
      e.g. 4-ethyl-5-methylhexan-1-ol, not 4-(propan-2-yl)hexan-1-ol
           (see the worked example)
      IF one chain remains THEN go to Step 2.
 
-1.7  Number each remaining chain with Step 2. Keep only the chains whose
+1.5  Number each remaining chain with Step 2. Keep only the chains whose
      substituent locant set is LOWEST.                     [P-45.2.2, p.417; P-14.3.5, p.74]
      IF one chain remains THEN go to Step 2.
 
-1.8  Keep only the chains whose prefix locants are LOWEST when read IN ORDER
+1.6  Keep only the chains whose prefix locants are LOWEST when read IN ORDER
      OF CITATION in the full name (Steps 2–6).              [P-45.2.3, p.419]
      IF one chain remains THEN go to Step 2.
 
-1.9  Keep the chain whose name is EARLIER in alphanumerical order.
+1.7  Keep the chain whose name is EARLIER in alphanumerical order.
                                                            [P-45.5, p.424; P-14.5, p.80]
 
-1.10 ELSE the remaining chains are equivalent by symmetry. Pick any of them.
+1.8  ELSE the remaining chains are equivalent by symmetry. Pick any of them.
 ```
 
 ---
@@ -85,18 +74,12 @@ IF n = 1 THEN
 The chain is numbered from one end to the other [P-21.2.1, p.145]. Choose the end to start from as follows.
 
 ```
-     Criteria P-14.4 (a),(b) (fixed numbering, indicated hydrogen) do not
-     apply.                                                [P-14.4, p.75; P-61.1, p.503]
-
 2.1  Choose the direction that gives the OH suffix the LOWEST locant.
      This beats the substituent locants.                   [P-14.4 (c), p.76; P-61.1 (d), p.503;
                                                             P-63.1.2 (1), p.534]
      e.g. 4-methylpentan-2-ol (not 2-methylpentan-4-ol)
      IF the OH is in the exact middle of the chain (same locant from both
      ends), continue with 2.2.
-
-     (Criteria P-14.4 (d),(e) (added hydrogen, ene/yne) do not apply to a
-      saturated compound.)                                 [P-14.4 (d),(e), p.76]
 
 2.2  Choose the direction that gives the LOWEST LOCANT SET to all substituent
      prefixes taken together.                              [P-14.4 (f), p.77; P-61.1 (g), p.503]
@@ -110,8 +93,6 @@ The chain is numbered from one end to the other [P-21.2.1, p.145]. Choose the en
      e.g. 3-ethyl-5-methylheptan-4-ol (not 5-ethyl-3-methylheptan-4-ol)
 
 2.4  ELSE both directions are equivalent by symmetry.
-     (The isotope and stereo tie-breakers P-14.4 (i),(j), p.78–79, are out of
-      scope here.)
 ```
 
 ---
@@ -131,7 +112,7 @@ The C–OH carbon is always in the principal chain (Step 1.1), so every substitu
      a) Take the LONGEST chain.                            [P-29.4.1, p.310; P-44.3, p.399]
         e.g. pentan-2-yl, not 1-methylbutyl                [P-29.4.1, p.310]
      b) IF tied: give the free valence the LOWEST locant.  [P-29.3.2.2, p.304; P-44.4.1.9, p.407]
-     c) IF still tied: apply P-45.2 (Steps 1.6–1.9) to the substituent.
+     c) IF still tied: apply P-45.2 (Steps 1.4–1.7) to the substituent.
                                                            [P-29.4.1, p.310; P-45.2, p.415]
 
 3.3  Number the substituent chain.
@@ -274,7 +255,7 @@ Only the substituent prefixes are alphabetized. The suffix "-ol" always stays at
 |---|---|---|
 | 1.1 | The chain must contain C1 (the CH2–OH carbon). | |
 | 1.2 | The longest chains from C1 have 6 C. Chain A goes C1–C4, then into the isopropyl group. Chain B goes C1–C4, then into the ethyl group. | A, B (hexane) |
-| 1.6 | A has 2 prefixes (ethyl at 4, methyl at 5). B has 1 prefix (propan-2-yl at 4). | keep A [P-45.2.1] |
+| 1.4 | A has 2 prefixes (ethyl at 4, methyl at 5). B has 1 prefix (propan-2-yl at 4). | keep A [P-45.2.1] |
 | 2.1 | The OH gets locant 1 when numbering starts from the CH2OH end. | OH at 1 |
 | 5.1 | "ethyl" comes before "methyl". | |
 | 6 | Assemble the name. | **4-ethyl-5-methylhexan-1-ol** |

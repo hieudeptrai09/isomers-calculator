@@ -4,7 +4,7 @@ Source: _Nomenclature of Organic Chemistry. IUPAC Recommendations and Preferred 
 
 - References are written as `[rule code, p.N]`.
 - `p.N` is the **PDF page number** of that file. This version has no printed page numbers.
-- The algorithm produces the **Preferred IUPAC Name (PIN)** of an unlabelled haloalkane (no isotopes and no stereodescriptors).
+- The algorithm produces the **Preferred IUPAC Name (PIN)** of a haloalkane, without stereodescriptors.
 
 ---
 
@@ -54,31 +54,25 @@ IF n = 1 THEN
 
 1.2  IF |C| = 1 THEN go to Step 2.
 
-1.3  The criteria of P-44.4.1 (multiple bonds, heteroatoms in the chain,
-     isotopes, stereo) do not decide for a saturated compound. A halogen
-     prefix is not a skeletal heteroatom, so the choice passes to P-45.
-                                                           [P-44.4.1, p.401; P-44.0 Note 1, p.374;
-                                                            P-45.0, p.413]
-
-1.4  Keep only the chains with the MAXIMUM NUMBER of substituent prefixes.
+1.3  Keep only the chains with the MAXIMUM NUMBER of substituent prefixes.
      The halogen counts as a prefix, and each prefix counts once.
                                                            [P-45.2.1, p.415]
      e.g. 1-chloro-2-methylbutane, not 2-(chloromethyl)butane
           (2 prefixes vs 1; see worked example 1)
      IF one chain remains THEN go to Step 2.
 
-1.5  Number each remaining chain with Step 2. Keep only the chains whose
+1.4  Number each remaining chain with Step 2. Keep only the chains whose
      substituent locant set (halogen included) is LOWEST.  [P-45.2.2, p.417; P-14.3.5, p.74]
      IF one chain remains THEN go to Step 2.
 
-1.6  Keep only the chains whose prefix locants are LOWEST when read IN ORDER
+1.5  Keep only the chains whose prefix locants are LOWEST when read IN ORDER
      OF CITATION in the full name (Steps 2–6).              [P-45.2.3, p.419]
      IF one chain remains THEN go to Step 2.
 
-1.7  Keep the chain whose name is EARLIER in alphanumerical order.
+1.6  Keep the chain whose name is EARLIER in alphanumerical order.
                                                            [P-45.5, p.424; P-14.5, p.80]
 
-1.8  ELSE the remaining chains are equivalent by symmetry. Pick any of them.
+1.7  ELSE the remaining chains are equivalent by symmetry. Pick any of them.
 ```
 
 ---
@@ -88,10 +82,6 @@ IF n = 1 THEN
 The chain is numbered from one end to the other [P-21.2.1, p.145]. Choose the end to start from as follows.
 
 ```
-     Criteria P-14.4 (a)–(e) do not apply: there is no fixed numbering,
-     heteroatom, indicated hydrogen, suffix or unsaturation.
-                                                           [P-14.4, p.75–76; P-61.1, p.503]
-
 2.1  Choose the direction that gives the LOWEST LOCANT SET to all prefixes
      taken together. The halogen is included, and the halogen gets NO
      priority over the alkyl groups.                       [P-14.4 (f), p.77; P-61.1 (g), p.503]
@@ -110,8 +100,6 @@ The chain is numbered from one end to the other [P-21.2.1, p.145]. Choose the en
            Always check 2.1 first.
 
 2.3  ELSE both directions are equivalent by symmetry.
-     (The isotope and stereo tie-breakers P-14.4 (i),(j), p.78–79, are out of
-      scope here.)
 ```
 
 ---
@@ -130,7 +118,7 @@ Each branch is either a **plain alkyl group** (name it as in the alkane procedur
      attachment atom (the atom with the free valence).
      a) Take the LONGEST chain.                            [P-29.4.1, p.310; P-44.3, p.399]
      b) IF tied: give the free valence the LOWEST locant.  [P-29.3.2.2, p.304; P-44.4.1.9, p.407]
-     c) IF still tied: apply P-45.2 (Steps 1.4–1.7) to the substituent. The
+     c) IF still tied: apply P-45.2 (Steps 1.3–1.6) to the substituent. The
         halogen counts as a prefix.                        [P-29.4.1, p.310; P-45.2, p.415]
 
 3.3  Number the substituent chain.
@@ -181,8 +169,8 @@ There is only one halogen atom, so the halogen prefix and the halogenated branch
      "dec", put it in parentheses:
      di(propan-2-yl), di(dodecyl), tri(decyl).            [P-16.3.4 (a),(c),(d), p.125–126]
 
-4.4  ELSE (the substituent is substituted) use bis, tris, … with parentheses.
-     This never happens here.                              [P-16.3.5 (a), p.126]
+4.4  ELSE (the substituent is substituted) use bis, tris, … with
+     parentheses: bis(2-methylpropyl).                    [P-16.3.5 (a), p.126]
 ```
 
 ---
@@ -267,7 +255,7 @@ All prefixes are alphabetized together, the halogen included [P-15.1.5.3, p.91; 
 | Step | Action | Result |
 |---|---|---|
 | 1.1 | Two chains have 4 C. Chain A is Cl–CH2–CH–CH2–CH3. Chain B is CH3–CH–CH2–CH3, with CH2Cl as a branch. | A, B (butane) |
-| 1.4 | A has 2 prefixes (chloro, methyl). B has 1 prefix (chloromethyl). | keep A [P-45.2.1] |
+| 1.3 | A has 2 prefixes (chloro, methyl). B has 1 prefix (chloromethyl). | keep A [P-45.2.1] |
 | 2.1 | Numbering from the CH2Cl end gives {1,2}. Numbering from the other end gives {3,4}. | {1,2} |
 | 5.1 | "chloro" comes before "methyl". | |
 | 6 | Assemble the name. | **1-chloro-2-methylbutane** |

@@ -100,7 +100,7 @@ export function nameAlkeneOrAlkyne(adjacency: Adjacency): string {
   const best = keepBest(candidates, [
     longestChain, // Step 1.1
     ...bondFirst, // Steps 1.3–1.4 and 2.1
-    ...seniorityCriteria(assemble), // Steps 1.6–1.9 and 2.2–2.3
+    ...seniorityCriteria(assemble), // Steps 1.5–1.8 and 2.2–2.3
   ])
   return assemble(best)
 }

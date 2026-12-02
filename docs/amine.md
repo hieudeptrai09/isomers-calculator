@@ -4,7 +4,7 @@ Source: _Nomenclature of Organic Chemistry. IUPAC Recommendations and Preferred 
 
 - References are written as `[rule code, p.N]`.
 - `p.N` is the **PDF page number** of that file. This version has no printed page numbers.
-- The algorithm produces the **Preferred IUPAC Name (PIN)** of an unlabelled amine (no isotopes and no stereodescriptors).
+- The algorithm produces the **Preferred IUPAC Name (PIN)** of an amine, without stereodescriptors.
 
 ---
 
@@ -62,35 +62,29 @@ STOP
 1.3  Keep only the candidates that give the "-amine" suffix the LOWEST locant
      (each candidate numbered so that its C* is as low as possible).
                                                            [P-44.4.1 (h), p.401; P-44.4.1.8, p.407]
-     • For a PRIMARY amine (only one C*) this never decides, for the same
-       reason as for alcohols.
-     • For secondary and tertiary amines it CAN decide, when equally long
-       chains lie in different groups.
-       e.g. CH3CH2CH2–NH–CH(CH3)2: both groups give a 3-carbon chain, with the
-            suffix at 1 (propyl side) or at 2 (isopropyl side). Keep 1:
-            N-(propan-2-yl)propan-1-amine (worked example 4)
+     This decides when equally long chains lie in different groups on N.
+     e.g. CH3CH2CH2–NH–CH(CH3)2: both groups give a 3-carbon chain, with the
+          suffix at 1 (propyl side) or at 2 (isopropyl side). Keep 1:
+          N-(propan-2-yl)propan-1-amine (worked example 4)
      IF one candidate remains THEN go to Step 2.
 
-1.4  The other criteria of P-44.4.1 (multiple bonds, heteroatoms, isotopes,
-     stereo) do not apply. The choice passes to P-45.     [P-44.4.1, p.401; P-45.0, p.413]
-
-1.5  Keep only the candidates with the MAXIMUM NUMBER of substituent prefixes.
+1.4  Keep only the candidates with the MAXIMUM NUMBER of substituent prefixes.
      N-prefixes and C-prefixes all count.                  [P-45.2.1, p.415]
      e.g. 2-methyl-N-propylpropan-1-amine (2 prefixes), not
           N-(2-methylpropyl)propan-1-amine (1 prefix)       (worked example 5)
      IF one candidate remains THEN go to Step 2.
 
-1.6  Keep only the candidates with the LOWEST locant set for all prefixes.
+1.5  Keep only the candidates with the LOWEST locant set for all prefixes.
      The italic letter N is lower than any number.        [P-45.2.2, p.417; P-14.3.5, p.74–75]
      IF one candidate remains THEN go to Step 2.
 
-1.7  Keep only the candidates whose prefix locants are LOWEST in order of
+1.6  Keep only the candidates whose prefix locants are LOWEST in order of
      citation.                                             [P-45.2.3, p.419]
 
-1.8  Keep the candidate whose name is EARLIER in alphanumerical order.
+1.7  Keep the candidate whose name is EARLIER in alphanumerical order.
                                                            [P-45.5, p.424]
 
-1.9  ELSE the candidates are equivalent by symmetry (e.g. two or three
+1.8  ELSE the candidates are equivalent by symmetry (e.g. two or three
      identical groups on N). Pick any of them.
 ```
 
@@ -227,7 +221,7 @@ N-prefixes and C-prefixes are alphabetized **together**. Their locant type (N or
 
 6.5  Enclosing marks:
      • Put parentheses around substituents that carry a locant or are
-       compound: N-(propan-2-yl), N-(2-methylpropyl), N-(2-chloroethyl).
+       compound: N-(propan-2-yl), N-(2-methylpropyl).
                                                          [P-16.5.1.1, p.129; P-16.5.1.3, p.130;
                                                           P-62.2.2.1, p.519]
      • Simple prefixes without locants are not enclosed: N-ethyl, N-methyl.
@@ -278,7 +272,7 @@ N-prefixes and C-prefixes are alphabetized **together**. Their locant type (N or
 |---|---|---|
 | 1.2 | Both sides give a 3-carbon chain: C*–CH–CH3 in the 2-methylpropyl group, and the propyl group. | tie |
 | 1.3 | Both have the suffix at 1. | tie |
-| 1.5 | The 2-methylpropyl side has 2 prefixes (2-methyl, N-propyl). The propyl side has 1 prefix (N-(2-methylpropyl)). | 2-methylpropyl side [P-45.2.1] |
+| 1.4 | The 2-methylpropyl side has 2 prefixes (2-methyl, N-propyl). The propyl side has 1 prefix (N-(2-methylpropyl)). | 2-methylpropyl side [P-45.2.1] |
 | 5 | "methyl" comes before "propyl". | |
 | 6 | Assemble the name. | **2-methyl-N-propylpropan-1-amine** |
 

@@ -5,7 +5,7 @@ Source: _Nomenclature of Organic Chemistry. IUPAC Recommendations and Preferred 
 - References are written as `[rule code, p.N]`.
 - `p.N` is the **PDF page number** of that file. This version has no printed page numbers.
 - The algorithm produces the **Preferred IUPAC Name (PIN)**, with two deliberate exceptions for the C₁/C₂ acyl parts (see Step 0).
-- No isotopes and no stereodescriptors.
+- No stereodescriptors.
 
 ---
 
@@ -23,7 +23,7 @@ Source: _Nomenclature of Organic Chemistry. IUPAC Recommendations and Preferred 
 | N-monosubstituted | R–CO–NH–R′ | `N-(propan-2-yl)ethanamide` |
 | N,N-disubstituted | R–CO–N(R′)–R″ | `N,N-dimethylpropanamide` |
 
-  (All three are "primary amides" in the book's sense: one acyl group on N [P-66.1.0, p.644; P-66.1.1.3.1.1, p.647]. With only one O there can be no second acyl group, so the book's secondary and tertiary amides never occur here.)
+  (The book calls all three "primary amides", because each has one acyl group on N [P-66.1.0, p.644; P-66.1.1.3.1.1, p.647].)
 - **Output:** its name.
 
 **How an amide is named.** Amides rank above amines and hydrocarbons (class 11 in Table 4.1). So the –CO–N< group is the principal characteristic group and is written as the suffix **"-amide"** [P-41 Table 4.1, p.361; P-66.1.1.1.1.1, p.645].
@@ -70,25 +70,20 @@ All other amides are named systematically. Do not use butyramide, propionamide a
                                                            [P-44.3 (b), p.399; P-44.3.2, p.399–400]
      IF one chain remains THEN go to Step 2.
 
-1.3  P-44.4.1 (h) asks for the lowest locant for the suffix. It never
-     decides here, because C* is always atom 1. The other P-44.4.1 criteria
-     do not apply, so the choice passes to P-45.           [P-44.4.1, p.401; P-44.4.1.8, p.407;
-                                                            P-45.0, p.413]
-
-1.4  Keep only the chains with the MAXIMUM NUMBER of substituent prefixes.
+1.3  Keep only the chains with the MAXIMUM NUMBER of substituent prefixes.
      The N-prefixes are the same for every candidate, so in practice only
      the C-prefixes differ.                                [P-45.2.1, p.415]
      e.g. 2-ethyl-3-methylbutanamide, not 2-(propan-2-yl)butanamide
 
-1.5  Keep only the chains with the LOWEST locant set for the prefixes.
+1.4  Keep only the chains with the LOWEST locant set for the prefixes.
                                                            [P-45.2.2, p.417; P-14.3.5, p.74]
 
-1.6  Keep only the chains with the LOWEST locants in order of citation.
+1.5  Keep only the chains with the LOWEST locants in order of citation.
                                                            [P-45.2.3, p.419]
 
-1.7  Keep the chain whose name is EARLIER alphanumerically. [P-45.5, p.424]
+1.6  Keep the chain whose name is EARLIER alphanumerically. [P-45.5, p.424]
 
-1.8  ELSE the chains are equivalent. Pick any of them.
+1.7  ELSE the chains are equivalent. Pick any of them.
 ```
 
 ---
@@ -98,8 +93,6 @@ All other amides are named systematically. Do not use butyramide, propionamide a
 ```
 2.1  C* = 1, numbered toward the other end. There is never a choice of
      direction.                                            [P-14.4 (c), p.76; P-61.1 (d), p.503]
-     (P-14.4 (f),(g) never matter for numbering here, and the N-locants are
-      fixed anyway.)
 ```
 
 ---
@@ -145,9 +138,7 @@ Name each one as an alkyl group. This step is recursive.
 ```
 4.1  Collect the locants of each distinct substituent and cite every one,
      whether it is a number or N:
-         N,N-dimethylpropanamide (PIN), 4-chloro-N,N-dimethylbutanamide (PIN)
-                                                           [P-14.3.3, p.70; P-66.1.1.3.1.1, p.648;
-                                                            P-66.1.1.3.5, p.650]
+         N,N-dimethylpropanamide (PIN)                     [P-14.3.3, p.70; P-66.1.1.3.1.1, p.648]
      Identical groups on N and on C are combined into one prefix, with the
      locants in ascending order (N first):
          N,2-dimethylpropanamide                           [P-14.3.5, p.74–75; P-45.2.1 ex.(4), p.415]
@@ -170,8 +161,7 @@ N-prefixes and C-prefixes are alphabetized **together**. Their locant type plays
 
 ```
 5.1  Simple prefixes: alphabetize on the name and ignore di/tri/….
-     e.g. 4-chloro-N,N-dimethylbutanamide (PIN)            [P-14.5.1, p.80–81; P-66.1.1.3.5, p.650]
-          N-ethyl-2-methylpropanamide  ("e" < "m")
+     e.g. N-ethyl-2-methylpropanamide  ("e" < "m")         [P-14.5.1, p.80–81]
 5.2  Compound prefixes: the first letter of the complete name.
                                                            [P-14.5.2, p.81]
 5.3  Roman letters first, then italics: butyl < tert-butyl.
@@ -190,9 +180,6 @@ N-prefixes and C-prefixes are alphabetized **together**. Their locant type plays
          hexane → hexanamide (PIN), propane → propanamide,
          methane → methanamide, ethane → ethanamide (Step 0)
                                                            [P-66.1.1.1.1.1, p.645; P-16.7.1 (a), p.137]
-     Do not use the "-carboxamide" suffix. It is used only for rings,
-     heteroatoms, or more than two amide groups on one chain.
-                                                           [P-66.1.1.1.1.2–P-66.1.1.1.1.3, p.645]
 
 6.2  NEVER write a locant for the suffix: C* is always atom 1, and terminal
      locants are not cited for amides derived from acyclic hydrocarbons.

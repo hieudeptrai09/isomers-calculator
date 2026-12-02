@@ -21,8 +21,8 @@ export function nameKetone(adjacency: Adjacency): string {
     .map((chain) => chainCandidate(chain, { tree, nameBranch }))
   const best = keepBest(candidates, [
     longestChain, // Step 1.2
-    (c) => c.locant(CARBONYL), // Steps 1.4 and 2.1
-    ...seniorityCriteria(assemble), // Steps 1.6–1.9 and 2.2–2.3
+    (c) => c.locant(CARBONYL), // Step 2.1
+    ...seniorityCriteria(assemble), // Steps 1.4–1.7 and 2.2–2.3
   ])
   return assemble(best)
 }

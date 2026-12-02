@@ -5,7 +5,7 @@ Source: _Nomenclature of Organic Chemistry. IUPAC Recommendations and Preferred 
 - References are written as `[rule code, p.N]`.
 - `p.N` is the **PDF page number** of that file. This version has no printed page numbers.
 - The algorithm produces the **Preferred IUPAC Name (PIN)**. There is one deliberate exception (see Step 0).
-- No isotopes and no stereodescriptors (no E/Z, R/S).
+- No stereodescriptors (no E/Z, R/S).
 
 ---
 
@@ -56,8 +56,6 @@ STOP
      of multiple bonds": 1 > 0).                            [P-44.4.1 (a), p.401; P-44.4.1.1, p.401–402]
      • A double bond to a "ylidene" substituent (case B) is NOT in the chain.
      • IF no chain in C contains the multiple bond, keep all of C.
-     (Criterion P-44.4.1 (b), "more double bonds", cannot decide here,
-      because every remaining chain has the same single bond.) [P-44.4.1.2, p.402]
      IF one chain remains THEN go to Step 2.
 
 1.4  IF the remaining chains contain the multiple bond THEN
@@ -66,26 +64,23 @@ STOP
                                                             P-44.4.1.10.1, p.408]
      IF one chain remains THEN go to Step 2.
 
-1.5  The remaining criteria of P-44.4.1 (isotopes, stereo) do not apply, so
-     the choice passes to P-45.                             [P-44.0 Note 1, p.374; P-45.0, p.413]
-
-1.6  Keep only the chains with the MAXIMUM NUMBER of substituent prefixes.
+1.5  Keep only the chains with the MAXIMUM NUMBER of substituent prefixes.
      (Each prefix counts once, so "dimethyl" counts as 2.)   [P-45.2.1, p.415]
      e.g. 3-ethyl-2-methylhexane, not 3-(propan-2-yl)hexane  [P-45.2.1 ex.(7), p.416]
      IF one chain remains THEN go to Step 2.
 
-1.7  Keep only the chains with the LOWEST substituent locant set (each
+1.6  Keep only the chains with the LOWEST substituent locant set (each
      chain numbered by Step 2).                            [P-45.2.2, p.417; P-14.3.5, p.74]
      IF one chain remains THEN go to Step 2.
 
-1.8  Keep only the chains whose locants are LOWEST when read IN ORDER OF
+1.7  Keep only the chains whose locants are LOWEST when read IN ORDER OF
      CITATION in the full name (Steps 2–6).                 [P-45.2.3, p.419]
      IF one chain remains THEN go to Step 2.
 
-1.9  Keep the chain whose name is EARLIER in alphanumerical order.
+1.8  Keep the chain whose name is EARLIER in alphanumerical order.
                                                            [P-45.5, p.424; P-14.5, p.80]
 
-1.10 ELSE the remaining chains are equivalent by symmetry. Pick any of them.
+1.9  ELSE the remaining chains are equivalent by symmetry. Pick any of them.
 ```
 
 Example for 1.3: CH3CH2CH2–C(=CH–CH2CH3)–CH2CH2CH3. Two chains have 7 carbons: propyl–C–propyl, and propyl–C=CH–CH2CH3. Only the second contains the C=C, so the name is **4-propylhept-3-ene**, not 4-propylideneheptane.
@@ -97,9 +92,6 @@ Example for 1.3: CH3CH2CH2–C(=CH–CH2CH3)–CH2CH2CH3. Two chains have 7 carb
 The chain is numbered from one end to the other [P-21.2.1, p.145]. Choose the end to start from as follows.
 
 ```
-     Criteria P-14.4 (a)–(d) do not apply: there is no fixed numbering,
-     heteroatom, indicated hydrogen or suffix.             [P-14.4, p.75–76; P-61.1, p.503]
-
 2.1  IF the multiple bond is in the chain (case A) THEN
          choose the direction that gives the multiple bond the LOWEST locant.
          This beats the substituent locants.               [P-14.4 (e)(i), p.76; P-31.1.1.1, p.319;
@@ -120,8 +112,6 @@ The chain is numbered from one end to the other [P-21.2.1, p.145]. Choose the en
                                                            [P-14.4 (g), p.77; P-61.1 (g), p.503]
 
 2.4  ELSE both directions are equivalent by symmetry.
-     (The isotope and stereo tie-breakers P-14.4 (i),(j), p.78–79, are out of
-      scope here.)
 ```
 
 ---
@@ -138,7 +128,7 @@ Repeat this step for every branch. If a branch has branches of its own, name tho
 3A.2 Choose the substituent chain. It must contain the attachment atom.
      a) Take the LONGEST chain.                            [P-29.4.1, p.310; P-44.3, p.399]
      b) IF tied: give the free valence the LOWEST locant.  [P-29.3.2.2, p.304; P-44.4.1.9, p.407]
-     c) IF still tied: apply P-45.2 (Steps 1.6–1.9).       [P-29.4.1, p.310; P-45.2, p.415]
+     c) IF still tied: apply P-45.2 (Steps 1.5–1.8).       [P-29.4.1, p.310; P-45.2, p.415]
 
 3A.3 Numbering: the free valence gets the lowest locant, then the branches
      get the lowest locants.                               [P-29.3.2.2, p.304; P-29.4.1, p.310–311]
@@ -186,7 +176,7 @@ The double bond itself is the attachment, so the substituent has no other multip
                                                            [P-44.4.1 (a), p.401]
      c) IF tied: give the free valence the LOWEST locant.  [P-44.4.1 (i), p.401; P-32.1.1 (1), p.339]
      d) IF tied: give the multiple bond the LOWEST locant. [P-44.4.1 (j), p.401; P-32.1.1, p.340]
-     e) IF still tied: apply P-45.2 (Steps 1.6–1.9).       [P-45.2, p.415]
+     e) IF still tied: apply P-45.2 (Steps 1.5–1.8).       [P-45.2, p.415]
      • IF the chosen chain does NOT contain the multiple bond, the multiple
        bond lies in a branch of this substituent. Name the substituent
        as a saturated group (3A) and apply 3B or 3C recursively to that

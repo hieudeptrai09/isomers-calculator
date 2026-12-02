@@ -5,7 +5,7 @@ Source: _Nomenclature of Organic Chemistry. IUPAC Recommendations and Preferred 
 - References are written as `[rule code, p.N]`.
 - `p.N` is the **PDF page number** of that file. This version has no printed page numbers.
 - The algorithm produces the **Preferred IUPAC Name (PIN)**, with two deliberate exceptions for the C₁/C₂ acid parts (see Step 2.0).
-- No isotopes and no stereodescriptors.
+- No stereodescriptors.
 
 ---
 
@@ -26,7 +26,6 @@ Source: _Nomenclature of Organic Chemistry. IUPAC Recommendations and Preferred 
 
 - The anion name comes from the acid name by changing "-ic acid" to "-ate" [P-65.6.1, p.618].
 - The organyl group (the "alcohol" part) is cited as a **separate word** in front of the anion [P-65.6.1, p.618; P-65.6.3.3.1, p.622].
-- Substitutive names (alkoxy…oxo, acyloxy…) are used only when a group with higher priority is present. That never happens here [P-65.6.3.2.3, p.621].
 
 ---
 

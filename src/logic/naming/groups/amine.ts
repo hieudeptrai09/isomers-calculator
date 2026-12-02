@@ -36,7 +36,7 @@ export function nameAmine(adjacency: Adjacency): string {
   const best = keepBest(candidates, [
     longestChain, // Step 1.2
     suffixLocant, // Steps 1.3 and 2.1
-    ...seniorityCriteria(assemble), // Steps 1.5–1.8 and 2.2–2.3
+    ...seniorityCriteria(assemble), // Steps 1.4–1.7 and 2.2–2.3
   ])
   return assemble(best)
 }

@@ -4,7 +4,7 @@ Source: _Nomenclature of Organic Chemistry. IUPAC Recommendations and Preferred 
 
 - References are written as `[rule code, p.N]`.
 - `p.N` is the **PDF page number** of that file. This version has no printed page numbers.
-- The algorithm produces the **Preferred IUPAC Name (PIN)** of an unlabelled ether (no isotopes and no stereodescriptors).
+- The algorithm produces the **Preferred IUPAC Name (PIN)** of an ether, without stereodescriptors.
 
 ---
 
@@ -16,7 +16,6 @@ Source: _Nomenclature of Organic Chemistry. IUPAC Recommendations and Preferred 
 **How an ether is named.** Acyclic ethers get PINs by **substitutive nomenclature**. One side R′H is the parent alkane, and the other side R–O– is cited as a prefix ("alkoxy") [P-63.2.1, p.540; P-63.2.4 (1), p.542; P-63.2.4.1, p.543].
 
 - Functional class names (`ethyl methyl ether`, `diethyl ether`) and "oxide" names are **not** PINs [P-63.2.4 (2), p.542–543; P-63.2.4.1, p.543].
-- Skeletal replacement ("oxa") names are used only when an acyclic chain has **four or more** heterounits. With a single O this never applies [P-51.4.1.1, p.441; P-63.2.4.1, p.543].
 - Ethers have **no suffix** (class 41 in Table 4.1). So there is no principal characteristic group, and the alkoxy group is an ordinary alphabetized prefix [P-41 Table 4.1, p.361; P-15.1.5.3, p.91].
 
 **Consequence.** The O atom splits the molecule into two carbon trees. The parent chain is a pure carbon chain, so it **cannot pass through O**. This procedure is the **alkane procedure** with one extra prefix, and that prefix contains the O.
@@ -48,31 +47,26 @@ IF the compound is CH3–O–CH3 THEN
 
 1.2  IF |C| = 1 THEN go to Step 2.
 
-1.3  The criteria of P-44.4.1 (multiple bonds, heteroatoms in the chain,
-     isotopes, stereo) do not decide for a saturated carbon chain, so the
-     choice passes to P-45.                                [P-44.4.1, p.401; P-44.0 Note 1, p.374;
-                                                            P-45.0, p.413]
-
-1.4  Keep only the chains with the MAXIMUM NUMBER of substituent prefixes.
+1.3  Keep only the chains with the MAXIMUM NUMBER of substituent prefixes.
      The O-containing prefix counts as one prefix.         [P-45.2.1, p.415]
      e.g. 1-butoxy-2-methylbutane, not 1-[(2-methylbutyl)oxy]butane
           (2 prefixes vs 1; see worked example 5)
      IF one chain remains THEN go to Step 2.
 
-1.5  Number each remaining chain with Step 2. Keep only the chains whose
+1.4  Number each remaining chain with Step 2. Keep only the chains whose
      prefix locant set is LOWEST.                          [P-45.2.2, p.417; P-14.3.5, p.74]
      e.g. 1-[(propan-2-yl)oxy]propane, not 2-propoxypropane
           ({1} < {2}; see worked example 3)
      IF one chain remains THEN go to Step 2.
 
-1.6  Keep only the chains whose prefix locants are LOWEST when read IN ORDER
+1.5  Keep only the chains whose prefix locants are LOWEST when read IN ORDER
      OF CITATION in the full name (Steps 2–6).              [P-45.2.3, p.419]
      IF one chain remains THEN go to Step 2.
 
-1.7  Keep the chain whose name is EARLIER in alphanumerical order.
+1.6  Keep the chain whose name is EARLIER in alphanumerical order.
                                                            [P-45.5, p.424; P-14.5, p.80]
 
-1.8  ELSE the remaining chains are equivalent by symmetry. Pick any of them.
+1.7  ELSE the remaining chains are equivalent by symmetry. Pick any of them.
      (e.g. R = R′, as in ethoxyethane)
 ```
 
@@ -81,10 +75,6 @@ IF the compound is CH3–O–CH3 THEN
 ## Step 2: Number the principal chain
 
 ```
-     Criteria P-14.4 (a)–(e) do not apply: there is no fixed numbering,
-     heteroatom in the chain, indicated hydrogen, suffix or unsaturation.
-                                                           [P-14.4, p.75–76; P-61.1, p.503]
-
 2.1  Choose the direction that gives the LOWEST LOCANT SET to all prefixes
      taken together. The alkoxy prefix gets NO priority over the alkyl groups.
                                                            [P-14.4 (f), p.77; P-61.1 (g), p.503;
@@ -99,8 +89,6 @@ IF the compound is CH3–O–CH3 THEN
           "methyl"
 
 2.3  ELSE both directions are equivalent by symmetry.
-     (The isotope and stereo tie-breakers P-14.4 (i),(j), p.78–79, are out of
-      scope here.)
 ```
 
 ---
@@ -184,9 +172,9 @@ There is only one O, so the O-containing prefix (alkoxy or alkoxyalkyl) occurs o
      or starts with "dec": di(propan-2-yl), di(dodecyl), tri(decyl).
                                                            [P-16.3.3 (b), p.124–125;
                                                             P-16.3.4 (a),(c),(d), p.125–126]
-     (Substituted groups would take bis, tris, … [P-16.3.5 (a), p.126]. The
-      alkoxy prefixes take bis, tris, … too [P-63.2.2.1.1, p.540]. Neither
-      case occurs here, because there is only one O.)
+
+4.4  ELSE (a substituted alkyl group) use bis, tris, tetrakis, … with
+     parentheses: bis(2-methylpropyl).                    [P-16.3.5 (a), p.126; P-16.5.1.1, p.129]
 ```
 
 ---
@@ -257,8 +245,8 @@ All prefixes are alphabetized together, the O-containing one included. It sorts 
                1-ethoxypropane, 2-methoxy-2-methylpropane    [P-63.2.2.2, p.541; P-63.2.4.1, p.543]
          - Every other alkoxy prefix is compound and IS enclosed. This covers
            "R + oxy" forms and substituted contracted forms:
-               1-(pentyloxy)butane, 3-(octyloxy)… , (cyclohexyloxy)benzene (PIN)
-                                                         [P-16.5.1.1, p.129; p.442; P-63.2.4.2, p.544]
+               1-(pentyloxy)butane, 3-(octyloxy)…
+                                                         [P-16.5.1.1, p.129; p.442]
                1-(2-methylpropoxy)butane, 1-[(propan-2-yl)oxy]propane
                                                          [P-16.5.1.1, p.129; P-16.5.4, p.134]
      • Enclosing marks are never omitted in a PIN.       [P-16.5, p.129]
@@ -294,8 +282,8 @@ All prefixes are alphabetized together, the O-containing one included. It sorts 
 | Step | Action | Result |
 |---|---|---|
 | 1.1 | Both sides have a 3-carbon chain. Chain A is the propyl side. Chain B is the isopropyl side. | A, B (propane) |
-| 1.4 | Each has 1 prefix. | tie |
-| 1.5 | A has (propan-2-yl)oxy at 1. B has propoxy at 2. {1} < {2}. | keep A [P-45.2.2] |
+| 1.3 | Each has 1 prefix. | tie |
+| 1.4 | A has (propan-2-yl)oxy at 1. B has propoxy at 2. {1} < {2}. | keep A [P-45.2.2] |
 | 6.5 | (propan-2-yl)oxy contains ( ), so it is enclosed in [ ]. | **1-[(propan-2-yl)oxy]propane** |
 
 **4. CH3CH2CH2–CH(CH2–O–CH3)–CH2CH2CH3**
@@ -312,7 +300,7 @@ All prefixes are alphabetized together, the O-containing one included. It sorts 
 | Step | Action | Result |
 |---|---|---|
 | 1.1 | Both sides have a 4-carbon chain. Chain A is CH2–CH(CH3)–CH2–CH3. Chain B is the butyl side. | A, B (butane) |
-| 1.4 | A has 2 prefixes (butoxy at 1, methyl at 2). B has 1 prefix ((2-methylbutyl)oxy). | keep A [P-45.2.1] |
+| 1.3 | A has 2 prefixes (butoxy at 1, methyl at 2). B has 1 prefix ((2-methylbutyl)oxy). | keep A [P-45.2.1] |
 | 2.1 | {1,2} < {3,4}. | |
 | 5.1 | "butoxy" comes before "methyl". | |
 | 6 | Assemble the name. | **1-butoxy-2-methylbutane** |

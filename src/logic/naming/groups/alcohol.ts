@@ -25,8 +25,8 @@ export function nameAlcohol(adjacency: Adjacency): string {
     .map((chain) => chainCandidate(chain, { tree, nameBranch }))
   const best = keepBest(candidates, [
     longestChain, // Step 1.2
-    (c) => c.locant(carbinol), // Steps 1.4 and 2.1
-    ...seniorityCriteria(assemble), // Steps 1.6–1.9 and 2.2–2.3
+    (c) => c.locant(carbinol), // Step 2.1
+    ...seniorityCriteria(assemble), // Steps 1.4–1.7 and 2.2–2.3
   ])
   return assemble(best)
 }

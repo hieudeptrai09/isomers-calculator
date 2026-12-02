@@ -5,7 +5,7 @@ Source: _Nomenclature of Organic Chemistry. IUPAC Recommendations and Preferred 
 - References are written as `[rule code, p.N]`.
 - `p.N` is the **PDF page number** of that file. This version has no printed page numbers.
 - The algorithm produces the **Preferred IUPAC Name (PIN)**, with eight deliberate exceptions for C₁/C₂ compounds (see Step 0).
-- No isotopes and no stereodescriptors.
+- No stereodescriptors.
 
 ---
 
@@ -86,30 +86,24 @@ STOP
 
 1.3  IF one chain remains THEN go to Step 2.
 
-1.4  P-44.4.1 (h) asks for the lowest locant for the suffix. It never
-     decides here, because C* is always atom 1. The other criteria of
-     P-44.4.1 do not apply to a saturated compound, so the choice passes
-     to P-45.                                              [P-44.4.1, p.401; P-44.4.1.8, p.407;
-                                                            P-44.0 Note 1, p.374; P-45.0, p.413]
-
-1.5  Keep only the chains with the MAXIMUM NUMBER of substituent prefixes.
+1.4  Keep only the chains with the MAXIMUM NUMBER of substituent prefixes.
      (Each prefix counts once, so "dimethyl" counts as 2.)   [P-45.2.1, p.415]
      e.g. 2-ethyl-3-methylbutanoic acid, not 2-(propan-2-yl)butanoic acid
           (see worked example 1)
      IF one chain remains THEN go to Step 2.
 
-1.6  Keep only the chains with the LOWEST substituent locant set.
+1.5  Keep only the chains with the LOWEST substituent locant set.
                                                            [P-45.2.2, p.417; P-14.3.5, p.74]
      IF one chain remains THEN go to Step 2.
 
-1.7  Keep only the chains whose prefix locants are LOWEST when read IN ORDER
+1.6  Keep only the chains whose prefix locants are LOWEST when read IN ORDER
      OF CITATION in the full name (Steps 2–6).              [P-45.2.3, p.419]
      IF one chain remains THEN go to Step 2.
 
-1.8  Keep the chain whose name is EARLIER in alphanumerical order.
+1.7  Keep the chain whose name is EARLIER in alphanumerical order.
                                                            [P-45.5, p.424; P-14.5, p.80]
 
-1.9  ELSE the remaining chains are equivalent by symmetry. Pick any of them.
+1.8  ELSE the remaining chains are equivalent by symmetry. Pick any of them.
 ```
 
 ---
@@ -121,8 +115,7 @@ STOP
      The principal characteristic group must get the lowest locant, and
      C* is a chain end.                                    [P-14.4 (c), p.76; P-61.1 (d), p.503;
                                                             P-65.1.2.3, p.581]
-     There is NEVER a choice of direction. The substituent rules
-     P-14.4 (f),(g) are never needed for numbering here.
+     There is NEVER a choice of direction.
 ```
 
 ---
@@ -142,7 +135,7 @@ C* and its group are always in the principal chain (Step 1.1), so every substitu
      a) Take the LONGEST chain.                            [P-29.4.1, p.310; P-44.3, p.399]
         e.g. pentan-2-yl, not 1-methylbutyl                [P-29.4.1, p.310]
      b) IF tied: give the free valence the LOWEST locant.  [P-29.3.2.2, p.304; P-44.4.1.9, p.407]
-     c) IF still tied: apply P-45.2 (Steps 1.5–1.8) to the substituent.
+     c) IF still tied: apply P-45.2 (Steps 1.4–1.7) to the substituent.
                                                            [P-29.4.1, p.310; P-45.2, p.415]
 
 3.3  Number the substituent chain.
@@ -257,9 +250,6 @@ Only the substituent prefixes are alphabetized. The ending (`al`, `oic acid`, `o
          because "nitrile" starts with a consonant.
              hexane → hexanenitrile (PIN), butane → butanenitrile
                                                            [P-66.5.1.1.1, p.686; P-16.7.1 (a), p.137]
-         Do not use the "-carbonitrile" suffix. It is used only when –CN is
-         attached to a ring or a heteroatom, or when more than two –CN groups
-         are on one chain.                                 [P-66.5.1.1.2–P-66.5.1.1.3, p.686]
 
 6.3  name := [prefix_1]-[prefix_2]-…-[prefix_k][parent with ending]
      where each prefix is  <locants>-<multiplier><substituent>,
@@ -297,7 +287,7 @@ Only the substituent prefixes are alphabetized. The ending (`al`, `oic acid`, `o
 |---|---|---|
 | 1.1 | Chains start at C* (the COOH carbon). | |
 | 1.2 | Two chains from C* have 4 C. Chain A is C*–CH–CH(CH3)–CH3. Chain B is C*–CH–CH2–CH3 (through the ethyl group). | A, B (butane) |
-| 1.5 | A has 2 prefixes (ethyl at 2, methyl at 3). B has 1 prefix (propan-2-yl at 2). | keep A [P-45.2.1] |
+| 1.4 | A has 2 prefixes (ethyl at 2, methyl at 3). B has 1 prefix (propan-2-yl at 2). | keep A [P-45.2.1] |
 | 2.1 | C* = 1. | |
 | 5.1 | "ethyl" comes before "methyl". | |
 | 6 | Assemble the name. | **2-ethyl-3-methylbutanoic acid** |
