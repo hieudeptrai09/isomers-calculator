@@ -95,12 +95,13 @@ Repeat this step for every branch attached to the principal chain. If a branch h
                                                            [P-29.6.1, p.312–313; P-29.4.1, p.310]
 
 3.2  Choose the substituent's own principal chain. It must contain the
-     attachment atom (the atom with the free valence).
-     a) Take the LONGEST chain.                            [P-29.4.1, p.310; P-44.3, p.399]
+     attachment atom (the atom with the free valence).     [P-46.1, p.427]
+     a) Take the LONGEST chain.                            [P-46.1 (b), p.427; P-46.1.2, p.428]
         e.g. pentan-2-yl, not 1-methylbutyl                [P-29.4.1, p.310]
-     b) IF tied: give the free valence the LOWEST locant.  [P-29.3.2.2, p.304; P-44.4.1.9, p.407]
+     b) IF tied: give the free valence the LOWEST locant.  [P-46.1 (h), p.427; P-46.1.8, p.429]
      c) IF still tied: apply the criteria of Step 1.3–1.6 to the substituent.
-                                                           [P-29.4.1, p.310; P-45.2, p.415]
+                                                           [P-46.1 (k)–(m), p.427;
+                                                            P-46.1.11–P-46.1.13, p.430–432]
 
 3.3  Number the substituent chain.
      a) The free valence gets the lowest possible locant.  [P-29.3.2.2, p.304]
