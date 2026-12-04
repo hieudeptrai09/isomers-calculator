@@ -1,6 +1,6 @@
 import { Card, Form } from 'antd'
-import { useState } from 'react'
 import { NumberStepper } from '../../components/common/NumberStepper.tsx'
+import { useCalculatorParams } from '../../hooks/useCalculatorParams.ts'
 import { useIsomerCount } from '../../hooks/useIsomerCount.ts'
 import { MAX_COUNT_CARBONS } from '../../logic/functionalGroups.ts'
 import { EnumeratorPanel } from '../enumerator/EnumeratorPanel.tsx'
@@ -8,8 +8,7 @@ import { GroupPicker } from './GroupPicker.tsx'
 import { ResultHeader } from './ResultHeader.tsx'
 
 export function CalculatorPanel() {
-  const [carbons, setCarbons] = useState(4)
-  const [groupId, setGroupId] = useState('alcohol')
+  const { carbons, groupId, setCarbons, setGroupId } = useCalculatorParams()
   const result = useIsomerCount(groupId, carbons)
 
   return (

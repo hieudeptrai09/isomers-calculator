@@ -328,6 +328,10 @@ const GROUPS: readonly FunctionalGroup[] = [
 
 const GROUPS_BY_ID = new Map(GROUPS.map((group) => [group.id, group]))
 
+export function isGroupId(id: string): boolean {
+  return GROUPS_BY_ID.has(id)
+}
+
 export function getGroup(id: string): FunctionalGroup {
   const group = GROUPS_BY_ID.get(id)
   if (!group) throw new Error(`Unknown functional group: ${id}`)
