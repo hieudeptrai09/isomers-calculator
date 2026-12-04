@@ -27,6 +27,7 @@ const locantValue = (locant: Locant) => (locant === 'N' ? 0 : locant)
 
 const romanLetters = (name: string) => name.replace(/tert-/g, '').replace(/[^a-z]/g, '')
 const italicCount = (name: string) => (name.match(/tert-/g) ?? []).length
+const startsWithItalic = (name: string) => name.startsWith('tert-')
 const innerLocants = (name: string) => (name.match(/\d+/g) ?? []).map(Number)
 
 /**
@@ -92,7 +93,10 @@ function formatGroup({ name, simple, locants }: PrefixGroup): string {
   if (!simple) return `${complexMultiplier(count)}${enclose(name)}` // [P-16.3.5 (a), p.126; P-16.5.1.1, p.129]
   const enclosed =
     hasLocant(name) || (count > 1 && startsWithNumericalTerm(name)) // [P-16.3.4, p.125–126; P-16.5.1.3, p.130]
-  return `${basicMultiplier(count)}${enclosed ? enclose(name) : name}`
+  const multiplier = basicMultiplier(count)
+  // A multiplier before an italic prefix takes a hyphen: di-tert-butyl, tri-tert-butoxy
+  const joiner = multiplier && !enclosed && startsWithItalic(name) ? '-' : ''
+  return `${multiplier}${joiner}${enclosed ? enclose(name) : name}`
 }
 
 /**
