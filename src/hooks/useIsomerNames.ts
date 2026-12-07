@@ -21,7 +21,7 @@ interface NamingState {
 
 /**
  * Lower-case IUPAC names of a whole formula list, made in small batches so the page
- * stays responsive: naming the longest lists takes about a second. Nothing is named
+ * stays responsive: naming the longest lists takes a few seconds. Nothing is named
  * until `wanted` is true.
  */
 export function useIsomerNames(group: FunctionalGroup, formulas: readonly string[], wanted: boolean) {

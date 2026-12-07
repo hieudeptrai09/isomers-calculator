@@ -25,11 +25,8 @@ import {
 
 export const MAX_COUNT_CARBONS = 50
 
-/** Default for FunctionalGroup.maxListCarbons */
-export const MAX_LIST_CARBONS = 13
-
-/** R–CHO, R–COOH, R–COCl, R–CN: the group holds one carbon, so R has the same size as at 13 elsewhere */
-const MAX_LIST_CARBONS_WITH_GROUP_CARBON = 14
+/** Lists go up to the smallest carbon number with more isomers than this */
+export const LIST_COUNT_LIMIT = 10_000n
 
 export type GroupCategory = 'Hydrocarbons' | 'Oxygen' | 'Nitrogen' | 'Chlorine'
 
@@ -57,8 +54,6 @@ export interface FunctionalGroup {
   graphNote?: string
   formula: FormulaRule
   minCarbons: number
-  /** Largest carbon number whose isomers are listed; MAX_LIST_CARBONS when left out */
-  maxListCarbons?: number
   note?: string
   /** For a combined class: the ids of the classes it adds up */
   parts?: readonly string[]
@@ -155,7 +150,6 @@ const GROUPS: readonly FunctionalGroup[] = [
     minCarbons: 1,
     count: (n) => alkyl(n - 1),
     list: terminal('CHO', 1),
-    maxListCarbons: MAX_LIST_CARBONS_WITH_GROUP_CARBON,
   },
   {
     id: 'ketone',
@@ -178,7 +172,6 @@ const GROUPS: readonly FunctionalGroup[] = [
     minCarbons: 1,
     count: (n) => alkyl(n - 1),
     list: terminal('COOH', 1),
-    maxListCarbons: MAX_LIST_CARBONS_WITH_GROUP_CARBON,
   },
   {
     id: 'ester',
@@ -296,7 +289,6 @@ const GROUPS: readonly FunctionalGroup[] = [
     minCarbons: 1,
     count: (n) => alkyl(n - 1),
     list: terminal('CN', 1),
-    maxListCarbons: MAX_LIST_CARBONS_WITH_GROUP_CARBON,
   },
 
   {
@@ -322,7 +314,6 @@ const GROUPS: readonly FunctionalGroup[] = [
     note: 'R may be H (formyl chloride). The count is the same for other acyl halides.',
     count: (n) => alkyl(n - 1),
     list: terminal('COCl', 1),
-    maxListCarbons: MAX_LIST_CARBONS_WITH_GROUP_CARBON,
   },
 ]
 
@@ -347,8 +338,20 @@ export function countIsomers(group: FunctionalGroup, carbons: number): bigint {
   return carbons < group.minCarbons ? 0n : group.count(carbons)
 }
 
+const maxListCarbonsById = new Map<string, number>()
+
+/**
+ * Largest carbon number whose isomers are listed: the smallest one with more than
+ * LIST_COUNT_LIMIT isomers (never past MAX_COUNT_CARBONS).
+ */
 export function maxListCarbons(group: FunctionalGroup): number {
-  return group.maxListCarbons ?? MAX_LIST_CARBONS
+  let max = maxListCarbonsById.get(group.id)
+  if (max === undefined) {
+    max = group.minCarbons
+    while (max < MAX_COUNT_CARBONS && group.count(max) <= LIST_COUNT_LIMIT) max++
+    maxListCarbonsById.set(group.id, max)
+  }
+  return max
 }
 
 export function canListIsomers(group: FunctionalGroup, carbons: number): boolean {

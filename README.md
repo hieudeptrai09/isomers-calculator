@@ -18,7 +18,7 @@ A web app that counts, lists and names the structural isomers of simple organic 
 - a filter box to find isomers whose formula or name contains a given piece, e.g. `C(CH3)3` or `methylpropyl` (upper or lower case does not matter)
 - 100 isomers per page
 
-Lists go up to 13 carbon atoms. For aldehydes, carboxylic acids, acyl chlorides and nitriles they go up to 14, because the group itself holds one of the carbons.
+For each class, lists go up to the smallest carbon number with more than 10,000 isomers, e.g. 16 for alkanes and 14 for alcohols.
 
 **Download the list.** There are three text files, one isomer per line, all in the same order:
 
