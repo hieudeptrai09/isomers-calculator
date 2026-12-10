@@ -3,18 +3,20 @@ import { useState } from 'react'
 import { Formula } from '../../components/common/Formula.tsx'
 import type { ListedIsomer } from '../../hooks/useIsomerList.ts'
 import type { FunctionalGroup } from '../../logic/functionalGroups.ts'
-import { tryNameFromFormula } from '../../logic/naming/index.ts'
+import { isomerName } from '../../logic/isomerNames.ts'
 import { formatCount } from '../../utils/formatCount.ts'
 
 const PAGE_SIZE = 100
 
 interface IsomerListProps {
   group: FunctionalGroup
+  /** The full list the isomers' numbers point into */
+  formulas: readonly string[]
   isomers: readonly ListedIsomer[]
 }
 
 /** Give it a new `key` to go back to page 1. */
-export function IsomerList({ group, isomers }: IsomerListProps) {
+export function IsomerList({ group, formulas, isomers }: IsomerListProps) {
   const [page, setPage] = useState(1)
 
   if (isomers.length === 0) {
@@ -36,9 +38,9 @@ export function IsomerList({ group, isomers }: IsomerListProps) {
           <li key={isomer.number} value={isomer.number} className="py-1.5 pl-2">
             <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5">
               <Formula value={isomer.formula} />
-              {/* Only the isomers on the current page are named here, so long lists stay fast */}
+              {/* Only the isomers on the current page are named, each once, so long lists stay fast */}
               <span className="text-sm wrap-anywhere opacity-70">
-                {tryNameFromFormula(group.id, isomer.formula)}
+                {isomerName(group.id, formulas, isomer.number - 1)}
               </span>
             </div>
           </li>

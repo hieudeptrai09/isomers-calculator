@@ -1,6 +1,6 @@
 import type { FunctionalGroup } from './functionalGroups.ts'
 import { formulaToGraph } from './moleculeGraph.ts'
-import { nameFromFormula } from './naming/index.ts'
+import { nameIsomers } from './isomerNames.ts'
 
 /** One entry per line, CRLF endings. */
 function toLines(entries: readonly string[]): string {
@@ -16,9 +16,15 @@ export function isomerListFileName(group: FunctionalGroup, carbons: number): str
   return `${group.id}-${carbons}.txt`
 }
 
-/** One name per line, in the same order as the formula list. Names every isomer, so it can take a few seconds. */
+/**
+ * One name per line, in the same order as the formula list. Names every isomer not
+ * named yet, so it can take a few seconds. Throws if any isomer could not be named.
+ */
 export function toNameListFile(group: FunctionalGroup, formulas: readonly string[]): string {
-  return toLines(formulas.map((formula) => nameFromFormula(group.id, formula)))
+  const names = nameIsomers(group.id, formulas)!
+  const failed = names.indexOf('')
+  if (failed >= 0) throw new Error(`No name for isomer ${failed + 1}: ${formulas[failed]}`)
+  return toLines(names)
 }
 
 export function nameListFileName(group: FunctionalGroup, carbons: number): string {

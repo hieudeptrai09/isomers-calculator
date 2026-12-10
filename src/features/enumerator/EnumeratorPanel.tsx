@@ -129,7 +129,7 @@ export function EnumeratorPanel({ group, carbons, count, breakdown }: Enumerator
             <ListSummary total={all.length} shown={visible.length} expected={expectedCount} />
 
             {/* A new key resets the list to page 1 when the input changes */}
-            <IsomerList key={`${group.id}|${carbons}|${query}`} group={group} isomers={visible} />
+            <IsomerList key={`${group.id}|${carbons}|${query}`} group={group} formulas={formulas} isomers={visible} />
           </>
         ) : (
           <NamingProgress />
