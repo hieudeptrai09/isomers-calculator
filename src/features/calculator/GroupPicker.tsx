@@ -1,37 +1,35 @@
-import { Form, Tag } from 'antd'
-import { GROUP_CATEGORIES, groupsInCategory } from '../../logic/functionalGroups.ts'
+import { Select } from 'antd'
+import { getGroup, GROUP_CATEGORIES, groupsInCategory } from '../../logic/functionalGroups.ts'
 
 interface GroupPickerProps {
   value: string
   onChange: (groupId: string) => void
 }
 
+const OPTIONS = GROUP_CATEGORIES.map((category) => ({
+  label: category,
+  options: groupsInCategory(category).map((group) => ({ value: group.id, label: group.name })),
+}))
+
 export function GroupPicker({ value, onChange }: GroupPickerProps) {
   return (
-    <Form.Item label="Functional group" className="mb-0">
-      <div className="flex flex-col gap-3">
-        {GROUP_CATEGORIES.map((category) => (
-          <div key={category} className="grid items-start gap-2 sm:grid-cols-[140px_1fr] sm:gap-4">
-            <span className="text-xs font-semibold tracking-wide uppercase opacity-60 sm:pt-1">
-              {category}
-            </span>
-            <Tag.CheckableTagGroup
-              aria-label={category}
-              options={groupsInCategory(category).map((group) => ({
-                value: group.id,
-                label: group.name,
-              }))}
-              value={value}
-              // Clicking the selected tag again gives null; keep the current choice
-              onChange={(next) => next !== null && onChange(next)}
-              className="flex flex-wrap gap-1.5"
-              classNames={{
-                item: 'm-0 rounded-full border border-black/15 px-3 py-1 text-sm dark:border-white/20 [&.ant-tag-checkable-checked]:border-transparent',
-              }}
-            />
-          </div>
-        ))}
-      </div>
-    </Form.Item>
+    <Select
+      aria-label="Functional group"
+      value={value}
+      onChange={onChange}
+      options={OPTIONS}
+      // Matches group names, and category names to see the whole category
+      showSearch={{ optionFilterProp: 'label' }}
+      optionRender={({ label, value: id }) => (
+        <span className="flex items-baseline justify-between gap-4">
+          {label}
+          <span className="text-xs opacity-60">{getGroup(String(id)).pattern}</span>
+        </span>
+      )}
+      // Wide enough for the longest name and pattern, even where the select itself is narrow
+      popupMatchSelectWidth={340}
+      listHeight={400}
+      className="min-w-0 flex-1 sm:max-w-80"
+    />
   )
 }

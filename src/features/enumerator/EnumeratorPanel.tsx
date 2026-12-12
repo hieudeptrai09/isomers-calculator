@@ -3,6 +3,7 @@ import { Download, Info, Network, Tag } from 'lucide-react'
 import { useState } from 'react'
 import { SearchBox } from '../../components/common/SearchBox.tsx'
 import { useIsomerList } from '../../hooks/useIsomerList.ts'
+import { useScrollBackOnChange } from '../../hooks/useScrollBackOnChange.ts'
 import {
   graphListFileName,
   isomerListFileName,
@@ -32,6 +33,7 @@ export function EnumeratorPanel({ group, carbons, count, breakdown }: Enumerator
   const [naming, setNaming] = useState(false)
 
   const { available, formulas, all, visible, expectedCount } = useIsomerList(group, carbons, query)
+  const listRef = useScrollBackOnChange<HTMLDivElement>(`${group.id}|${carbons}`)
   const fileName = isomerListFileName(group, carbons)
   const nameFileName = nameListFileName(group, carbons)
   const graphFileName = graphListFileName(group, carbons)
@@ -123,25 +125,28 @@ export function EnumeratorPanel({ group, carbons, count, breakdown }: Enumerator
         </Typography.Text>
       )}
 
-      {available ? (
-        visible ? (
-          <>
-            <ListSummary total={all.length} shown={visible.length} expected={expectedCount} />
+      {/* The scroll margin leaves room for the sticky ControlBar */}
+      <div ref={listRef} className="flex scroll-mt-24 flex-col gap-4 md:scroll-mt-18">
+        {available ? (
+          visible ? (
+            <>
+              <ListSummary total={all.length} shown={visible.length} expected={expectedCount} />
 
-            {/* A new key resets the list to page 1 when the input changes */}
-            <IsomerList key={`${group.id}|${carbons}|${query}`} group={group} formulas={formulas} isomers={visible} />
-          </>
+              {/* A new key resets the list to page 1 when the input changes */}
+              <IsomerList key={`${group.id}|${carbons}|${query}`} group={group} formulas={formulas} isomers={visible} />
+            </>
+          ) : (
+            <NamingProgress />
+          )
         ) : (
-          <NamingProgress />
-        )
-      ) : (
-        <Alert
-          type="info"
-          showIcon
-          icon={<Info className="size-4" />}
-          title={`The full list of isomers is available up to ${maxListCarbons(group)} carbon atoms.`}
-        />
-      )}
+          <Alert
+            type="info"
+            showIcon
+            icon={<Info className="size-4" />}
+            title={`The full list of isomers is available up to ${maxListCarbons(group)} carbon atoms.`}
+          />
+        )}
+      </div>
     </Card>
   )
 }
